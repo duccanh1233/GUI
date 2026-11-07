@@ -201,10 +201,10 @@ namespace Presentation
             //this.Controls.Clear();
             //InitializeComponent();
 
-            ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(MainForm)));
+            //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(MainForm)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormAlarm)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormAutoMode)));
-            ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormConnection)));
+            //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormConnection)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormIOMonitor)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormManualMode)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormReport)));
@@ -220,10 +220,10 @@ namespace Presentation
 
             //this.Controls.Clear(); 
             //InitializeComponent();
-            ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(MainForm)));
+            //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(MainForm)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormAlarm)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormAutoMode)));
-            ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormConnection)));
+            //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormConnection)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormIOMonitor)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormManualMode)));
             //ApplyResourcesToControl(this, new System.ComponentModel.ComponentResourceManager(typeof(FormReport)));
@@ -241,6 +241,21 @@ namespace Presentation
         }
 
         private void MainForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+
+        private void pictureUser_Click(object sender, EventArgs e)
+        {
+            using (FormLogin formLogin = new FormLogin())
+            {
+                formLogin.StartPosition = FormStartPosition.CenterParent;
+                formLogin.ShowDialog(this);
+            }
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
         {
 
         }

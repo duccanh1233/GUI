@@ -24,7 +24,7 @@ namespace Presentation
         private extern static void ReleaseCapture();
         [DllImport("user32.DLL", EntryPoint = "SendMessage")]
         private extern static void SendMessage(System.IntPtr hwnd, int wmsg, int wparam, int lparam);
-        
+
 
         private void FormLogin_MouseDown(object sender, MouseEventArgs e)
         {
@@ -83,25 +83,27 @@ namespace Presentation
         #region Button Minimisize
         private void btnMinimisize_Click(object sender, EventArgs e)
         {
-            this.WindowState = FormWindowState.Minimized;
+            this.Close();
+
+            //this.WindowState = FormWindowState.Minimized;
         }
         #endregion
 
         #region Button Exit
         private void btnExit_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure to close the application ?", "Warning",
-               MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
-                this.Close();
+            //if (MessageBox.Show("Are you sure to close the application ?", "Warning",
+            //   MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            this.Close();
 
-            Application.Exit();
+            //Application.Exit();
         }
         #endregion
 
         #region Button Login
         private void btnlogin_Click(object sender, EventArgs e)
         {
-            
+
         }
         #endregion
         private void msgError(string msg)

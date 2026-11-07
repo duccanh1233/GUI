@@ -17,9 +17,9 @@ namespace Presentation
             }
             try
             {
-                await PLCConnect.Instance.MitsuClient.WriteAsync(address, value);
+                // await PLCConnect.Instance.MitsuClient.WriteAsync(address, value);
 
-                //await PLCConnect.Instance.SiemensClient.WriteAsync(address, value);
+                await PLCConnect.Instance.SiemensClient.WriteAsync(address, value);
 
                 System.Diagnostics.Debug.WriteLine($"--> [DEBUG]: Đã ghi {address} = {value}");
                 return true;
@@ -42,9 +42,9 @@ namespace Presentation
             try
             {
 
-                await PLCConnect.Instance.MitsuClient.WriteAsync(address, value);
+                //await PLCConnect.Instance.MitsuClient.WriteAsync(address, value);
 
-                //await PLCConnect.Instance.SiemensClient.WriteAsync(address, value);
+                await PLCConnect.Instance.SiemensClient.WriteAsync(address, value);
 
                 System.Diagnostics.Debug.WriteLine($"--> [DEBUG]: Đã ghi {address} = {value}");
                 return true;
@@ -66,12 +66,12 @@ namespace Presentation
             }
             try
             {
-                await PLCConnect.Instance.MitsuClient.WriteAsync(address, value);
+                //await PLCConnect.Instance.MitsuClient.WriteAsync(address, value);
 
-                //await PLCConnect.Instance.SiemensClient.WriteAsync(address, value);
+                await PLCConnect.Instance.SiemensClient.WriteAsync(address, value);
 
                 System.Diagnostics.Debug.WriteLine($"--> [DEBUG]: Đã ghi {address} = {value}");
-                return false;
+                return true;
             }
             catch (Exception ex)
             {
@@ -90,12 +90,12 @@ namespace Presentation
             }
             try
             {
-                await PLCConnect.Instance.MitsuClient.WriteAsync(address, value);
+                // await PLCConnect.Instance.MitsuClient.WriteAsync(address, value);
 
-                //await PLCConnect.Instance.SiemensClient.WriteAsync(address, value);
+                await PLCConnect.Instance.SiemensClient.WriteAsync(address, value);
 
                 System.Diagnostics.Debug.WriteLine($"--> [DEBUG]: Đã ghi {address} = {value}");
-                return false;
+                return true;
             }
             catch (Exception ex)
             {

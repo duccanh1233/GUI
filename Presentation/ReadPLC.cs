@@ -1,13 +1,17 @@
-﻿using System;
+﻿using Presentation.Forms;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Presentation
 {
     internal class ReadPLC
     {
+        private static SemaphoreSlim _khoaDoc = new SemaphoreSlim(1, 1);
+
         public static async Task<bool?> ReadBitAsync(string address)
         {
             if (!PLCConnect.Instance.IsConnected)
@@ -15,11 +19,13 @@ namespace Presentation
                 System.Diagnostics.Debug.WriteLine("---> [DEBUG]: Chưa kết nối tới PLC!");
                 return false;
             }
+            await _khoaDoc.WaitAsync();
+
             try
             {
-                var result = await PLCConnect.Instance.MitsuClient.ReadBoolAsync(address);
+                //var result = await PLCConnect.Instance.MitsuClient.ReadBoolAsync(address);
 
-                //var result = await PLCConnect.Instance.SiemensClient.ReadBoolAsync(address);
+                var result = await PLCConnect.Instance.SiemensClient.ReadBoolAsync(address);
 
 
                 if (result.IsSuccess)
@@ -37,6 +43,10 @@ namespace Presentation
                 System.Diagnostics.Debug.WriteLine($"--> [DEBUG]: Lỗi ghi {address}: {ex.Message}");
                 return false;
             }
+            finally
+            {
+                _khoaDoc.Release();
+            }
         }
 
         public static async Task<short?> ReadWorkAsync(string address)
@@ -48,9 +58,9 @@ namespace Presentation
             }
             try
             {
-                var result = await PLCConnect.Instance.MitsuClient.ReadInt16Async(address);
+                //  var result = await PLCConnect.Instance.MitsuClient.ReadInt16Async(address);
 
-                //var result = await PLCConnect.Instance.SiemensClient.ReadInt16Async(address);
+                var result = await PLCConnect.Instance.SiemensClient.ReadInt16Async(address);
 
                 if (result.IsSuccess)
                 {
@@ -75,9 +85,9 @@ namespace Presentation
             }
             try
             {
-                var result = await PLCConnect.Instance.MitsuClient.ReadInt32Async(address);
+                //var result = await PLCConnect.Instance.MitsuClient.ReadInt32Async(address);
 
-                //var result = await PLCConnect.Instance.SiemensClient.ReadInt32Async(address);
+                var result = await PLCConnect.Instance.SiemensClient.ReadInt32Async(address);
 
                 if (result.IsSuccess)
                 {
@@ -102,9 +112,9 @@ namespace Presentation
             }
             try
             {
-                var result = await PLCConnect.Instance.MitsuClient.ReadFloatAsync(address);
+                //var result = await PLCConnect.Instance.MitsuClient.ReadFloatAsync(address);
 
-                //var result = await PLCConnect.Instance.SiemensClient.ReadFloatAsync(address);
+                var result = await PLCConnect.Instance.SiemensClient.ReadFloatAsync(address);
 
                 if (result.IsSuccess)
                 {
