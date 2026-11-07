@@ -143,16 +143,6 @@ namespace Presentation.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap icon_pause_preview {
-            get {
-                object obj = ResourceManager.GetObject("icon-pause-preview", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap icon_pause_yellow_8_removebg_preview {
             get {
                 object obj = ResourceManager.GetObject("icon-pause-yellow-8-removebg-preview", resourceCulture);
@@ -163,9 +153,9 @@ namespace Presentation.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap icon_stop_red_8_removebg_preview {
+        internal static System.Drawing.Bitmap icon_start_green_play__10_removebg_preview {
             get {
-                object obj = ResourceManager.GetObject("icon-stop-red-8-removebg-preview", resourceCulture);
+                object obj = ResourceManager.GetObject("icon-start-green-play-_10-removebg-preview", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -173,9 +163,9 @@ namespace Presentation.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap icon_stop_red_removebg_preview {
+        internal static System.Drawing.Bitmap icon_stop_red_8_removebg_preview {
             get {
-                object obj = ResourceManager.GetObject("icon-stop-red-removebg-preview", resourceCulture);
+                object obj = ResourceManager.GetObject("icon-stop-red-8-removebg-preview", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -203,16 +193,6 @@ namespace Presentation.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap play {
-            get {
-                object obj = ResourceManager.GetObject("play", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap setting_mode {
             get {
                 object obj = ResourceManager.GetObject("setting mode", resourceCulture);
@@ -233,46 +213,6 @@ namespace Presentation.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Start {
-            get {
-                object obj = ResourceManager.GetObject("Start", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Start_Auto_removebg_preview {
-            get {
-                object obj = ResourceManager.GetObject("Start_Auto-removebg-preview", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Start1 {
-            get {
-                object obj = ResourceManager.GetObject("Start1", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap StartAuto {
-            get {
-                object obj = ResourceManager.GetObject("StartAuto", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap userchange {
             get {
                 object obj = ResourceManager.GetObject("userchange", resourceCulture);
@@ -286,6 +226,16 @@ namespace Presentation.Properties {
         internal static System.Drawing.Bitmap waining {
             get {
                 object obj = ResourceManager.GetObject("waining", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap warning_8_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("warning_8-removebg-preview", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

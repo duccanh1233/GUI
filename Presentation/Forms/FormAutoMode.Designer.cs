@@ -29,6 +29,7 @@ namespace Presentation.Forms
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormAutoMode));
             this.panel8 = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -55,9 +56,18 @@ namespace Presentation.Forms
             this.panel4 = new System.Windows.Forms.Panel();
             this.label6 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.btnStartAuto = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
             this.btnPauseAuto = new System.Windows.Forms.Button();
             this.btnStopAuto = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
+            this.panel13 = new System.Windows.Forms.Panel();
+            this.panel14 = new System.Windows.Forms.Panel();
+            this.panel15 = new System.Windows.Forms.Panel();
+            this.panel16 = new System.Windows.Forms.Panel();
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.txtTestMC = new System.Windows.Forms.TextBox();
+            this.listBoxStatusMC = new System.Windows.Forms.RichTextBox();
+            this.panel8.SuspendLayout();
             this.panel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.panel6.SuspendLayout();
@@ -65,6 +75,7 @@ namespace Presentation.Forms
             this.tableLayoutPanel4.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.panel7.SuspendLayout();
             this.panel9.SuspendLayout();
             this.panel5.SuspendLayout();
             this.panel10.SuspendLayout();
@@ -72,13 +83,18 @@ namespace Presentation.Forms
             this.panel12.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
+            this.panel13.SuspendLayout();
+            this.panel14.SuspendLayout();
+            this.panel15.SuspendLayout();
+            this.panel16.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel8
             // 
             resources.ApplyResources(this.panel8, "panel8");
-            this.panel8.BackColor = System.Drawing.SystemColors.Control;
+            this.panel8.BackColor = System.Drawing.Color.White;
             this.panel8.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel8.Controls.Add(this.panel16);
             this.panel8.Name = "panel8";
             // 
             // panel1
@@ -109,15 +125,16 @@ namespace Presentation.Forms
             resources.ApplyResources(this.tableLayoutPanel3, "tableLayoutPanel3");
             this.tableLayoutPanel3.BackColor = System.Drawing.Color.White;
             this.tableLayoutPanel3.Controls.Add(this.tableLayoutPanel4, 0, 1);
+            this.tableLayoutPanel3.Controls.Add(this.txtTestMC, 0, 0);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             // 
             // tableLayoutPanel4
             // 
-            this.tableLayoutPanel4.BackColor = System.Drawing.SystemColors.Control;
             resources.ApplyResources(this.tableLayoutPanel4, "tableLayoutPanel4");
-            this.tableLayoutPanel4.Controls.Add(this.btnPauseAuto, 1, 0);
-            this.tableLayoutPanel4.Controls.Add(this.btnStartAuto, 0, 0);
-            this.tableLayoutPanel4.Controls.Add(this.btnStopAuto, 2, 0);
+            this.tableLayoutPanel4.BackColor = System.Drawing.SystemColors.Control;
+            this.tableLayoutPanel4.Controls.Add(this.panel13, 0, 0);
+            this.tableLayoutPanel4.Controls.Add(this.panel14, 1, 0);
+            this.tableLayoutPanel4.Controls.Add(this.panel15, 2, 0);
             this.tableLayoutPanel4.Name = "tableLayoutPanel4";
             // 
             // tableLayoutPanel1
@@ -142,6 +159,8 @@ namespace Presentation.Forms
             // 
             resources.ApplyResources(this.panel7, "panel7");
             this.panel7.BackColor = System.Drawing.Color.White;
+            this.panel7.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel7.Controls.Add(this.listBoxStatusMC);
             this.panel7.Name = "panel7";
             // 
             // label1
@@ -196,16 +215,17 @@ namespace Presentation.Forms
             // panel11
             // 
             resources.ApplyResources(this.panel11, "panel11");
-            this.panel11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(244)))), ((int)(((byte)(249)))));
+            this.panel11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(181)))), ((int)(((byte)(43)))), ((int)(((byte)(43)))));
             this.panel11.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.panel11.Controls.Add(this.label10);
             this.panel11.Controls.Add(this.panel12);
+            this.panel11.ForeColor = System.Drawing.Color.White;
             this.panel11.Name = "panel11";
             // 
             // label10
             // 
             resources.ApplyResources(this.label10, "label10");
-            this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(42)))), ((int)(((byte)(68)))));
+            this.label10.ForeColor = System.Drawing.Color.White;
             this.label10.Name = "label10";
             // 
             // panel12
@@ -217,7 +237,7 @@ namespace Presentation.Forms
             // label12
             // 
             resources.ApplyResources(this.label12, "label12");
-            this.label12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(114)))), ((int)(((byte)(28)))), ((int)(((byte)(36)))));
+            this.label12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
             this.label12.Name = "label12";
             // 
             // panel3
@@ -253,30 +273,78 @@ namespace Presentation.Forms
             this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.label9.Name = "label9";
             // 
-            // btnStartAuto
+            // button1
             // 
-            this.btnStartAuto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
-            resources.ApplyResources(this.btnStartAuto, "btnStartAuto");
-            this.btnStartAuto.Image = global::Presentation.Properties.Resources.Start_Auto_removebg_preview;
-            this.btnStartAuto.Name = "btnStartAuto";
-            this.btnStartAuto.UseVisualStyleBackColor = false;
-            this.btnStartAuto.Click += new System.EventHandler(this.button1_Click);
+            resources.ApplyResources(this.button1, "button1");
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.button1.Image = global::Presentation.Properties.Resources.warning_8_removebg_preview;
+            this.button1.Name = "button1";
+            this.button1.UseVisualStyleBackColor = false;
             // 
             // btnPauseAuto
             // 
-            this.btnPauseAuto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
             resources.ApplyResources(this.btnPauseAuto, "btnPauseAuto");
+            this.btnPauseAuto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
             this.btnPauseAuto.Image = global::Presentation.Properties.Resources.icon_pause_yellow_8_removebg_preview;
             this.btnPauseAuto.Name = "btnPauseAuto";
             this.btnPauseAuto.UseVisualStyleBackColor = false;
             // 
             // btnStopAuto
             // 
-            this.btnStopAuto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
             resources.ApplyResources(this.btnStopAuto, "btnStopAuto");
+            this.btnStopAuto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
             this.btnStopAuto.Image = global::Presentation.Properties.Resources.icon_stop_red_8_removebg_preview;
             this.btnStopAuto.Name = "btnStopAuto";
             this.btnStopAuto.UseVisualStyleBackColor = false;
+            // 
+            // button2
+            // 
+            resources.ApplyResources(this.button2, "button2");
+            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(200)))), ((int)(((byte)(200)))), ((int)(((byte)(200)))));
+            this.button2.Image = global::Presentation.Properties.Resources.icon_start_green_play__10_removebg_preview;
+            this.button2.Name = "button2";
+            this.button2.UseVisualStyleBackColor = false;
+            // 
+            // panel13
+            // 
+            resources.ApplyResources(this.panel13, "panel13");
+            this.panel13.Controls.Add(this.button2);
+            this.panel13.Name = "panel13";
+            // 
+            // panel14
+            // 
+            resources.ApplyResources(this.panel14, "panel14");
+            this.panel14.Controls.Add(this.btnPauseAuto);
+            this.panel14.Name = "panel14";
+            // 
+            // panel15
+            // 
+            resources.ApplyResources(this.panel15, "panel15");
+            this.panel15.Controls.Add(this.btnStopAuto);
+            this.panel15.Name = "panel15";
+            // 
+            // panel16
+            // 
+            resources.ApplyResources(this.panel16, "panel16");
+            this.panel16.BackColor = System.Drawing.Color.White;
+            this.panel16.Controls.Add(this.button1);
+            this.panel16.Name = "panel16";
+            // 
+            // timer1
+            // 
+            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
+            // 
+            // txtTestMC
+            // 
+            resources.ApplyResources(this.txtTestMC, "txtTestMC");
+            this.txtTestMC.Name = "txtTestMC";
+            this.txtTestMC.TextChanged += new System.EventHandler(this.txtTestMC_TextChanged);
+            // 
+            // listBoxStatusMC
+            // 
+            resources.ApplyResources(this.listBoxStatusMC, "listBoxStatusMC");
+            this.listBoxStatusMC.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(42)))), ((int)(((byte)(68)))));
+            this.listBoxStatusMC.Name = "listBoxStatusMC";
             // 
             // FormAutoMode
             // 
@@ -285,13 +353,16 @@ namespace Presentation.Forms
             this.Controls.Add(this.panel1);
             this.Name = "FormAutoMode";
             this.Load += new System.EventHandler(this.FormAutoMode_Load);
+            this.panel8.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.tableLayoutPanel2.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
             this.tableLayoutPanel3.ResumeLayout(false);
+            this.tableLayoutPanel3.PerformLayout();
             this.tableLayoutPanel4.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
+            this.panel7.ResumeLayout(false);
             this.panel9.ResumeLayout(false);
             this.panel5.ResumeLayout(false);
             this.panel10.ResumeLayout(false);
@@ -299,6 +370,10 @@ namespace Presentation.Forms
             this.panel12.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
+            this.panel13.ResumeLayout(false);
+            this.panel14.ResumeLayout(false);
+            this.panel15.ResumeLayout(false);
+            this.panel16.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -313,7 +388,6 @@ namespace Presentation.Forms
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.Button btnStopAuto;
         private System.Windows.Forms.Button btnPauseAuto;
-        private System.Windows.Forms.Button btnStartAuto;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel7;
@@ -333,5 +407,14 @@ namespace Presentation.Forms
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Panel panel13;
+        private System.Windows.Forms.Panel panel14;
+        private System.Windows.Forms.Panel panel15;
+        private System.Windows.Forms.Panel panel16;
+        private System.Windows.Forms.Timer timer1;
+        private System.Windows.Forms.TextBox txtTestMC;
+        private System.Windows.Forms.RichTextBox listBoxStatusMC;
     }
 }
