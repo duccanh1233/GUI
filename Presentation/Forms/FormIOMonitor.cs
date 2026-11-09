@@ -44,12 +44,12 @@ namespace Presentation.Forms
         private async void timer1_Tick(object sender, EventArgs e)
         {
             CtrlConnectPLC = PLCConnect.Instance.IsConnected;
-            System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: CtrlConnectPLC-1: {CtrlConnectPLC}");
+            //System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: CtrlConnectPLC-1: {CtrlConnectPLC}");
             try
             {
                 if (CtrlConnectPLC == true)
                 {
-                    System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: CtrlConnectPLC: {CtrlConnectPLC}");
+                    //System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: CtrlConnectPLC: {CtrlConnectPLC}");
 
                     //bool? I00Status = await ReadPLC.ReadBitAsync("I0.0");
                     //txtI00.BackColor = (I00Status == true) ? Color.FromArgb(40, 167, 69) : Color.FromArgb(173, 181, 189);

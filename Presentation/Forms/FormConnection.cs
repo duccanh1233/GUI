@@ -142,8 +142,8 @@ namespace Presentation.Forms
         {
             CtrlConnectPLC = PLCConnect.Instance.IsConnected;
             controlErr = PLCConnect.Instance.controlErrConnect;
-            System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: CtrlConnectPLC: {PLCConnect.Instance.IsConnected}");
-            System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: controlErr: {controlErr}");
+            //System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: CtrlConnectPLC: {PLCConnect.Instance.IsConnected}");
+            //System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: controlErr: {controlErr}");
 
             if (PLCConnect.Instance.IsConnected == true)
             {
@@ -198,6 +198,7 @@ namespace Presentation.Forms
                 //txtReadD10.Text = (await ReadPLC.ReadWorkAsync("D10"))?.ToString() ?? "";
                 //txtReadDworkD100.Text = (await ReadPLC.ReadDWorkAsync("D100"))?.ToString() ?? "";
                 //txtReadFloadD200.Text = (await ReadPLC.ReadFloatAsync("D200"))?.ToString() ?? "";
+
 
 
 

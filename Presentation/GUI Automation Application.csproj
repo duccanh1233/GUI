@@ -302,6 +302,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="hsl.ico" />
+    <None Include="Resources\home_8-removebg-preview.png" />
     <None Include="Resources\icon-start-green-play-_10-removebg-preview.png" />
     <None Include="Resources\icon-start-green-play-transparent12-removebg-preview.png" />
     <None Include="Resources\warning_8-removebg-preview.png" />

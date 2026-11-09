@@ -1,13 +1,16 @@
-﻿using System;
+﻿using Newtonsoft.Json.Linq;
+using NModbus;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using NModbus;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 
 namespace Presentation.Forms
 {
@@ -45,12 +48,6 @@ namespace Presentation.Forms
         {
 
         }
-
-        private void FormAutoMode_Load(object sender, EventArgs e)
-        {
-            timer1.Start();
-            AddMachineHistory("Người vận hành bấm nút [START AUTO].", "INFO");
-        }
         private void FormAutoMode_FormClosing(object sender, FormClosingEventArgs e)
         {
             timer1.Stop();
@@ -59,6 +56,249 @@ namespace Presentation.Forms
         {
 
         }
+        bool CtrlConnectPLC = false;
+
+        private async void FormAutoMode_Load(object sender, EventArgs e)
+        {
+            CtrlConnectPLC = PLCConnect.Instance.IsConnected;
+            if (CtrlConnectPLC == true)
+            {
+                Read_FormAuto_Async();
+                //Read_Bit_Async();
+            }
+
+            //timer1.Start();
+            AddMachineHistory("Người vận hành bấm nút [START AUTO].", "INFO");
+
+        }
+
+        //private async void Read_Bit_Async()
+        //{
+        //    await Task.Run(async () =>
+        //    {
+        //        bool? valueStatusStart = await ReadPLC.ReadBitAsync("Q0.0");
+        //        while (true)
+        //        {
+        //            this.Invoke(new Action(() =>
+        //            {
+        //                btnStartAuto.BackColor = valueStatusStart == true ? Color.FromArgb(200, 200, 200) : Color.FromArgb(46, 177, 89);
+        //            }));
+        //        }
+        //    });
+        //}
+
+
+        private async void Read_FormAuto_Async()
+        {
+            await Task.Run(async () =>
+            {
+                short lastValueEfficiency = -1;
+                int lastValueProduct = -1;
+                float lastValueCycleTime = -1;
+                int lastValueNumberErr = -1;
+
+
+
+                bool? lastValueStart = null;
+                bool? lastValuePause = null;
+                bool? lastValueOrrigin = null;
+                bool? lastValueErr = null;
+                bool? lastValuePanelErr = null;
+
+
+                while (true)
+                {
+                    // Đọc giá trị từ PLC
+                    short? currentValueEfficiency = await ReadPLC.ReadWorkAsync("MW5");
+                    int? currentValueProduct = await ReadPLC.ReadDWorkAsync("MD20");
+                    float? currentValueCycleTime = await ReadPLC.ReadFloatAsync("MD200");
+                    int? currentValueNumberErr = await ReadPLC.ReadWorkAsync("MW15");
+
+                    //System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: currentValue MW5 {currentValueHieuSuat}");
+
+
+
+
+                    // Kiểm tra xem giá trị có tồn tại và thực sự thay đổi không
+                    if (currentValueEfficiency.Value != lastValueEfficiency || currentValueProduct.Value != lastValueProduct || currentValueCycleTime.Value != lastValueCycleTime ||
+                    currentValueNumberErr.Value != lastValueNumberErr)
+
+
+                    // Chỉ cập nhật UI khi giá trị thực sự thay đổi
+                    //if (currentValue != lastValue)
+                    {
+                        lastValueEfficiency = currentValueEfficiency.Value;
+                        lastValueProduct = currentValueProduct.Value;
+                        lastValueCycleTime = currentValueCycleTime.Value;
+                        lastValueNumberErr = currentValueNumberErr.Value;
+
+
+                        // Gọi Invoke để an toàn luồng khi cập nhật giao diện WinForms
+                        if (!this.IsDisposed && this.IsHandleCreated)
+                        {
+
+                            this.Invoke(new Action(() =>
+                        {
+                            lblHieusuat.Text = currentValueEfficiency.ToString();
+                            lblSanPham.Text = currentValueProduct.ToString();
+                            lblChuky.Text = currentValueCycleTime.ToString();
+                            lblNumberErr.Text = currentValueNumberErr.ToString();
+
+
+                        }));
+
+                        }
+                    }
+
+
+
+
+
+
+
+
+
+
+
+                    bool? valueStatusStart = await ReadPLC.ReadBitAsync("Q0.0");
+
+                    // Chỉ cập nhật UI khi giá trị thực sự thay đổi
+                    if (lastValueStart != valueStatusStart)
+                    {
+
+                        lastValueStart = valueStatusStart;
+
+
+                        if (!this.IsDisposed && this.IsHandleCreated)
+                        {
+                            // Gọi Invoke để an toàn luồng khi cập nhật giao diện WinForms
+                            this.Invoke(new Action(() =>
+                        {
+                            btnStartAuto.BackColor = valueStatusStart == false ? Color.FromArgb(200, 200, 200) : Color.FromArgb(46, 125, 87);
+                            btnStartAuto.ForeColor = valueStatusStart == false ? Color.Black : Color.White;
+
+                        }));
+
+                        }
+                    }
+
+                    bool? valueStatusPause = await ReadPLC.ReadBitAsync("Q0.1");
+
+                    // Chỉ cập nhật UI khi giá trị thực sự thay đổi
+                    if (lastValuePause != valueStatusPause)
+                    {
+
+                        lastValuePause = valueStatusPause;
+                        // Gọi Invoke để an toàn luồng khi cập nhật giao diện WinForms
+
+                        if (!this.IsDisposed && this.IsHandleCreated)
+                        {
+
+                            this.Invoke(new Action(() =>
+                        {
+                            btnPauseAuto.BackColor = valueStatusPause == false ? Color.FromArgb(200, 200, 200) : Color.FromArgb(255, 193, 7);
+                        }));
+
+                        }
+                    }
+
+
+
+                    bool? valueStatusOrigin = await ReadPLC.ReadBitAsync("Q0.2");
+
+                    // Chỉ cập nhật UI khi giá trị thực sự thay đổi
+                    if (lastValueOrrigin != valueStatusOrigin)
+                    {
+
+                        lastValueOrrigin = valueStatusOrigin;
+                        // Gọi Invoke để an toàn luồng khi cập nhật giao diện WinForms
+                        if (!this.IsDisposed && this.IsHandleCreated)
+                        {
+                            this.Invoke(new Action(() =>
+                        {
+                            btnOriginAuto.BackColor = valueStatusOrigin == false ? Color.FromArgb(200, 200, 200) : Color.FromArgb(11, 94, 215);
+                            btnOriginAuto.ForeColor = valueStatusOrigin == false ? Color.Black : Color.White;
+
+                        }));
+                        }
+                    }
+
+                    bool? valueStatusErr = await ReadPLC.ReadBitAsync("Q1.5");
+
+                    // Chỉ cập nhật UI khi giá trị thực sự thay đổi
+                    if (lastValueErr != valueStatusErr)
+                    //if (currentValueNumberErr != 0)
+
+                    {
+
+                        lastValueErr = valueStatusErr;
+                        // Gọi Invoke để an toàn luồng khi cập nhật giao diện WinForms
+                        if (!this.IsDisposed && this.IsHandleCreated)
+                        {
+                            this.Invoke(new Action(() =>
+                        {
+                            if (currentValueNumberErr != 0)
+                            {
+                                btnResetErr.BackColor = valueStatusErr == false ? Color.FromArgb(200, 200, 200) : Color.FromArgb(181, 43, 43);
+                                btnResetErr.ForeColor = valueStatusErr == false ? Color.Black : Color.White;
+                                panelErr.BackColor = valueStatusErr == false ? Color.FromArgb(238, 244, 249) : Color.FromArgb(181, 43, 43);
+                                btnResetErr.ForeColor = valueStatusErr == false ? Color.White : Color.Black;
+                                lblNameErr.ForeColor = valueStatusErr == false ? Color.Black : Color.White;
+                                pShowErr1.BackColor = valueStatusErr == false ? Color.White : Color.FromArgb(181, 43, 43);
+
+                            }
+
+                            switch (currentValueNumberErr)
+                            {
+                                case 0:
+                                    lblShowErr.Text = null;
+                                    lblShowErr.BackColor = Color.White;
+
+                                    break;
+                                case 1:
+                                    lblShowErr.Text = "CẢNH BÁO: Lỗi xy lanh 1";
+                                    lblShowErr.BackColor = Color.FromArgb(181, 43, 43);
+
+                                    break;
+                                case 2:
+                                    lblShowErr.Text = "CẢNH BÁO: Lỗi xy lanh 2";
+                                    lblShowErr.BackColor = Color.FromArgb(181, 43, 43);
+
+                                    break;
+                                case 3:
+                                    lblShowErr.Text = "CẢNH BÁO: Lỗi servo M1";
+                                    lblShowErr.BackColor = Color.FromArgb(181, 43, 43);
+
+                                    break;
+                                case 4:
+                                    lblShowErr.Text = "CẢNH BÁO: Lỗi servo M2";
+                                    lblShowErr.BackColor = Color.FromArgb(181, 43, 43);
+
+                                    break;
+                            }
+
+                        }));
+                        }
+                    }
+
+
+
+
+
+
+
+                    await Task.Delay(500); // Nghỉ 500ms trước khi check lại
+                }
+            });
+        }
+
+
+
+
+
+
+
+
         public void AddMachineHistory(string statusDescription, string type = "INFO")
         {
             string timeStamp = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
@@ -101,6 +341,30 @@ namespace Presentation.Forms
                 }
             }
 
+        }
+
+        private async void btnStartAuto_Click(object sender, EventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M0.0", true);
+
+            await WritePLC.WriteBitAsync("Q0.0", true);
+
+        }
+
+        private async void btnPauseAuto_Click(object sender, EventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M0.1", true);
+        }
+
+        private async void btnStopAuto_Click(object sender, EventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M0.2", true);
+
+        }
+
+        private async void btnResetErr_Click(object sender, EventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M0.3", true);
         }
     }
 }
