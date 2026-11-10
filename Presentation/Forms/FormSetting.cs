@@ -22,7 +22,5 @@ namespace Presentation.Forms
             InitializeComponent();
             
         }
-      
- 
     }
 }
