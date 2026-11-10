@@ -282,21 +282,10 @@ namespace Presentation.Forms
                     }
 
 
-
-
-
-
-
                     await Task.Delay(500); // Nghỉ 500ms trước khi check lại
                 }
             });
         }
-
-
-
-
-
-
 
 
         public void AddMachineHistory(string statusDescription, string type = "INFO")
@@ -346,9 +335,6 @@ namespace Presentation.Forms
         private async void btnStartAuto_Click(object sender, EventArgs e)
         {
             await WritePLC.WriteBitAsync("M0.0", true);
-
-            await WritePLC.WriteBitAsync("Q0.0", true);
-
         }
 
         private async void btnPauseAuto_Click(object sender, EventArgs e)

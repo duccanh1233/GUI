@@ -32,6 +32,7 @@ namespace Presentation.Forms
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormAutoMode));
             this.panelShowErr = new System.Windows.Forms.Panel();
+            this.lblShowErr = new System.Windows.Forms.Label();
             this.pShowErr1 = new System.Windows.Forms.Panel();
             this.btnResetErr = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -40,6 +41,7 @@ namespace Presentation.Forms
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.panel6 = new System.Windows.Forms.Panel();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+            this.txtTestMC = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             this.panel13 = new System.Windows.Forms.Panel();
             this.btnStartAuto = new System.Windows.Forms.Button();
@@ -47,7 +49,6 @@ namespace Presentation.Forms
             this.btnPauseAuto = new System.Windows.Forms.Button();
             this.panel15 = new System.Windows.Forms.Panel();
             this.btnOriginAuto = new System.Windows.Forms.Button();
-            this.txtTestMC = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.label4 = new System.Windows.Forms.Label();
@@ -67,7 +68,6 @@ namespace Presentation.Forms
             this.label3 = new System.Windows.Forms.Label();
             this.lblHieusuat = new System.Windows.Forms.Label();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.lblShowErr = new System.Windows.Forms.Label();
             this.panelShowErr.SuspendLayout();
             this.pShowErr1.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -98,6 +98,13 @@ namespace Presentation.Forms
             this.panelShowErr.Controls.Add(this.lblShowErr);
             this.panelShowErr.Controls.Add(this.pShowErr1);
             this.panelShowErr.Name = "panelShowErr";
+            // 
+            // lblShowErr
+            // 
+            this.lblShowErr.BackColor = System.Drawing.Color.White;
+            resources.ApplyResources(this.lblShowErr, "lblShowErr");
+            this.lblShowErr.ForeColor = System.Drawing.Color.Transparent;
+            this.lblShowErr.Name = "lblShowErr";
             // 
             // pShowErr1
             // 
@@ -160,6 +167,12 @@ namespace Presentation.Forms
             this.tableLayoutPanel3.Controls.Add(this.tableLayoutPanel4, 0, 1);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             // 
+            // txtTestMC
+            // 
+            resources.ApplyResources(this.txtTestMC, "txtTestMC");
+            this.txtTestMC.Name = "txtTestMC";
+            this.txtTestMC.TextChanged += new System.EventHandler(this.txtTestMC_TextChanged);
+            // 
             // tableLayoutPanel4
             // 
             resources.ApplyResources(this.tableLayoutPanel4, "tableLayoutPanel4");
@@ -213,12 +226,6 @@ namespace Presentation.Forms
             this.btnOriginAuto.Name = "btnOriginAuto";
             this.btnOriginAuto.UseVisualStyleBackColor = false;
             this.btnOriginAuto.Click += new System.EventHandler(this.btnStopAuto_Click);
-            // 
-            // txtTestMC
-            // 
-            resources.ApplyResources(this.txtTestMC, "txtTestMC");
-            this.txtTestMC.Name = "txtTestMC";
-            this.txtTestMC.TextChanged += new System.EventHandler(this.txtTestMC_TextChanged);
             // 
             // tableLayoutPanel1
             // 
@@ -351,13 +358,6 @@ namespace Presentation.Forms
             // timer1
             // 
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
-            // 
-            // lblShowErr
-            // 
-            this.lblShowErr.BackColor = System.Drawing.Color.White;
-            resources.ApplyResources(this.lblShowErr, "lblShowErr");
-            this.lblShowErr.ForeColor = System.Drawing.Color.Transparent;
-            this.lblShowErr.Name = "lblShowErr";
             // 
             // FormAutoMode
             // 
