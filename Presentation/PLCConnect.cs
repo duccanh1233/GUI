@@ -74,7 +74,9 @@ namespace Presentation
             catch (Exception ex)
             {
                 IsConnected = false;
+                _mitsuClient.ConnectClose();
                 System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Lỗi ngoại lệ kết nối: {ex.Message}");
+
                 return false;
             }
         }
@@ -87,9 +89,9 @@ namespace Presentation
             {
                 controlErrConnect = false;
 
-                //await Task.Run(() => _mitsuClient.ConnectClose());
+                await Task.Run(() => _mitsuClient.ConnectClose());
 
-                await Task.Run(() => _siemensClient.ConnectClose());
+                //await Task.Run(() => _siemensClient.ConnectClose());
 
                 IsConnected = false;
                 System.Diagnostics.Debug.WriteLine("--> [DEBUG]: Ngắt kết nối thành công...");

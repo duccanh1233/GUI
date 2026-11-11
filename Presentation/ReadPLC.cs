@@ -23,9 +23,9 @@ namespace Presentation
 
             try
             {
-                //var result = await PLCConnect.Instance.MitsuClient.ReadBoolAsync(address);
+                var result = await PLCConnect.Instance.MitsuClient.ReadBoolAsync(address);
 
-                var result = await PLCConnect.Instance.SiemensClient.ReadBoolAsync(address);
+                //var result = await PLCConnect.Instance.SiemensClient.ReadBoolAsync(address);
 
 
                 if (result.IsSuccess)
@@ -56,11 +56,13 @@ namespace Presentation
                 System.Diagnostics.Debug.WriteLine("---> [DEBUG]: Chưa kết nối tới PLC!");
                 return null;
             }
+            await _khoaDoc.WaitAsync();
+
             try
             {
-                //  var result = await PLCConnect.Instance.MitsuClient.ReadInt16Async(address);
+                var result = await PLCConnect.Instance.MitsuClient.ReadInt16Async(address);
 
-                var result = await PLCConnect.Instance.SiemensClient.ReadInt16Async(address);
+                //var result = await PLCConnect.Instance.SiemensClient.ReadInt16Async(address);
 
                 if (result.IsSuccess)
                 {
@@ -72,7 +74,12 @@ namespace Presentation
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Lỗi ngoại lệ Word {address}: {ex.Message}");
+
                 return null;
+            }
+            finally
+            {
+                _khoaDoc.Release();
             }
         }
 
@@ -83,11 +90,13 @@ namespace Presentation
                 System.Diagnostics.Debug.WriteLine("---> [DEBUG]: Chưa kết nối tới PLC!");
                 return null;
             }
+            await _khoaDoc.WaitAsync();
+
             try
             {
-                //var result = await PLCConnect.Instance.MitsuClient.ReadInt32Async(address);
+                var result = await PLCConnect.Instance.MitsuClient.ReadInt32Async(address);
 
-                var result = await PLCConnect.Instance.SiemensClient.ReadInt32Async(address);
+                //var result = await PLCConnect.Instance.SiemensClient.ReadInt32Async(address);
 
                 if (result.IsSuccess)
                 {
@@ -100,6 +109,10 @@ namespace Presentation
             {
                 System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Lỗi ngoại lệ Word {address}: {ex.Message}");
                 return null;
+            }
+            finally
+            {
+                _khoaDoc.Release();
             }
         }
 
@@ -110,11 +123,12 @@ namespace Presentation
                 System.Diagnostics.Debug.WriteLine("---> [DEBUG]: Chưa kết nối tới PLC!");
                 return null;
             }
+            await _khoaDoc.WaitAsync();
             try
             {
-                //var result = await PLCConnect.Instance.MitsuClient.ReadFloatAsync(address);
+                var result = await PLCConnect.Instance.MitsuClient.ReadFloatAsync(address);
 
-                var result = await PLCConnect.Instance.SiemensClient.ReadFloatAsync(address);
+                //var result = await PLCConnect.Instance.SiemensClient.ReadFloatAsync(address);
 
                 if (result.IsSuccess)
                 {
@@ -127,6 +141,10 @@ namespace Presentation
             {
                 System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Lỗi ngoại lệ Word {address}: {ex.Message}");
                 return null;
+            }
+            finally
+            {
+                _khoaDoc.Release();
             }
         }
     }

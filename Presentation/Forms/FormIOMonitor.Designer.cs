@@ -132,35 +132,35 @@ namespace Presentation.Forms
             this.label98 = new System.Windows.Forms.Label();
             this.panel41 = new System.Windows.Forms.Panel();
             this.panel42 = new System.Windows.Forms.Panel();
-            this.txtQ07 = new System.Windows.Forms.TextBox();
+            this.txtQ7 = new System.Windows.Forms.TextBox();
             this.label67 = new System.Windows.Forms.Label();
             this.label68 = new System.Windows.Forms.Label();
             this.panel43 = new System.Windows.Forms.Panel();
-            this.txtQ06 = new System.Windows.Forms.TextBox();
+            this.txtQ6 = new System.Windows.Forms.TextBox();
             this.label69 = new System.Windows.Forms.Label();
             this.label70 = new System.Windows.Forms.Label();
             this.panel44 = new System.Windows.Forms.Panel();
-            this.txtQ05 = new System.Windows.Forms.TextBox();
+            this.txtQ5 = new System.Windows.Forms.TextBox();
             this.label71 = new System.Windows.Forms.Label();
             this.label72 = new System.Windows.Forms.Label();
             this.panel45 = new System.Windows.Forms.Panel();
-            this.txtQ04 = new System.Windows.Forms.TextBox();
+            this.txtQ4 = new System.Windows.Forms.TextBox();
             this.label73 = new System.Windows.Forms.Label();
             this.label74 = new System.Windows.Forms.Label();
             this.panel46 = new System.Windows.Forms.Panel();
-            this.txtQ03 = new System.Windows.Forms.TextBox();
+            this.txtQ3 = new System.Windows.Forms.TextBox();
             this.label75 = new System.Windows.Forms.Label();
             this.label76 = new System.Windows.Forms.Label();
             this.panel47 = new System.Windows.Forms.Panel();
-            this.txtQ01 = new System.Windows.Forms.TextBox();
+            this.txtQ1 = new System.Windows.Forms.TextBox();
             this.label77 = new System.Windows.Forms.Label();
             this.label78 = new System.Windows.Forms.Label();
             this.panel48 = new System.Windows.Forms.Panel();
-            this.txtQ02 = new System.Windows.Forms.TextBox();
+            this.txtQ2 = new System.Windows.Forms.TextBox();
             this.label79 = new System.Windows.Forms.Label();
             this.label80 = new System.Windows.Forms.Label();
             this.panel49 = new System.Windows.Forms.Panel();
-            this.txtQ00 = new System.Windows.Forms.TextBox();
+            this.txtQ0 = new System.Windows.Forms.TextBox();
             this.label81 = new System.Windows.Forms.Label();
             this.label82 = new System.Windows.Forms.Label();
             this.panel32 = new System.Windows.Forms.Panel();
@@ -1589,7 +1589,7 @@ namespace Presentation.Forms
             // 
             // panel42
             // 
-            this.panel42.Controls.Add(this.txtQ07);
+            this.panel42.Controls.Add(this.txtQ7);
             this.panel42.Controls.Add(this.label67);
             this.panel42.Controls.Add(this.label68);
             this.panel42.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1599,18 +1599,18 @@ namespace Presentation.Forms
             this.panel42.Size = new System.Drawing.Size(274, 35);
             this.panel42.TabIndex = 24;
             // 
-            // txtQ07
+            // txtQ7
             // 
-            this.txtQ07.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
-            this.txtQ07.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtQ07.ForeColor = System.Drawing.Color.White;
-            this.txtQ07.Location = new System.Drawing.Point(207, 5);
-            this.txtQ07.Margin = new System.Windows.Forms.Padding(5);
-            this.txtQ07.Name = "txtQ07";
-            this.txtQ07.Size = new System.Drawing.Size(62, 25);
-            this.txtQ07.TabIndex = 28;
-            this.txtQ07.Text = "OFF";
-            this.txtQ07.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtQ7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
+            this.txtQ7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtQ7.ForeColor = System.Drawing.Color.White;
+            this.txtQ7.Location = new System.Drawing.Point(207, 5);
+            this.txtQ7.Margin = new System.Windows.Forms.Padding(5);
+            this.txtQ7.Name = "txtQ7";
+            this.txtQ7.Size = new System.Drawing.Size(62, 25);
+            this.txtQ7.TabIndex = 28;
+            this.txtQ7.Text = "OFF";
+            this.txtQ7.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label67
             // 
@@ -1635,7 +1635,7 @@ namespace Presentation.Forms
             // panel43
             // 
             this.panel43.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(244)))), ((int)(((byte)(247)))));
-            this.panel43.Controls.Add(this.txtQ06);
+            this.panel43.Controls.Add(this.txtQ6);
             this.panel43.Controls.Add(this.label69);
             this.panel43.Controls.Add(this.label70);
             this.panel43.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1645,18 +1645,18 @@ namespace Presentation.Forms
             this.panel43.Size = new System.Drawing.Size(274, 35);
             this.panel43.TabIndex = 23;
             // 
-            // txtQ06
+            // txtQ6
             // 
-            this.txtQ06.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
-            this.txtQ06.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtQ06.ForeColor = System.Drawing.Color.White;
-            this.txtQ06.Location = new System.Drawing.Point(207, 5);
-            this.txtQ06.Margin = new System.Windows.Forms.Padding(5);
-            this.txtQ06.Name = "txtQ06";
-            this.txtQ06.Size = new System.Drawing.Size(62, 25);
-            this.txtQ06.TabIndex = 27;
-            this.txtQ06.Text = "OFF";
-            this.txtQ06.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtQ6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
+            this.txtQ6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtQ6.ForeColor = System.Drawing.Color.White;
+            this.txtQ6.Location = new System.Drawing.Point(207, 5);
+            this.txtQ6.Margin = new System.Windows.Forms.Padding(5);
+            this.txtQ6.Name = "txtQ6";
+            this.txtQ6.Size = new System.Drawing.Size(62, 25);
+            this.txtQ6.TabIndex = 27;
+            this.txtQ6.Text = "OFF";
+            this.txtQ6.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label69
             // 
@@ -1680,7 +1680,7 @@ namespace Presentation.Forms
             // 
             // panel44
             // 
-            this.panel44.Controls.Add(this.txtQ05);
+            this.panel44.Controls.Add(this.txtQ5);
             this.panel44.Controls.Add(this.label71);
             this.panel44.Controls.Add(this.label72);
             this.panel44.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1690,18 +1690,18 @@ namespace Presentation.Forms
             this.panel44.Size = new System.Drawing.Size(274, 35);
             this.panel44.TabIndex = 22;
             // 
-            // txtQ05
+            // txtQ5
             // 
-            this.txtQ05.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
-            this.txtQ05.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtQ05.ForeColor = System.Drawing.Color.White;
-            this.txtQ05.Location = new System.Drawing.Point(207, 5);
-            this.txtQ05.Margin = new System.Windows.Forms.Padding(5);
-            this.txtQ05.Name = "txtQ05";
-            this.txtQ05.Size = new System.Drawing.Size(62, 25);
-            this.txtQ05.TabIndex = 26;
-            this.txtQ05.Text = "OFF";
-            this.txtQ05.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtQ5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
+            this.txtQ5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtQ5.ForeColor = System.Drawing.Color.White;
+            this.txtQ5.Location = new System.Drawing.Point(207, 5);
+            this.txtQ5.Margin = new System.Windows.Forms.Padding(5);
+            this.txtQ5.Name = "txtQ5";
+            this.txtQ5.Size = new System.Drawing.Size(62, 25);
+            this.txtQ5.TabIndex = 26;
+            this.txtQ5.Text = "OFF";
+            this.txtQ5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label71
             // 
@@ -1726,7 +1726,7 @@ namespace Presentation.Forms
             // panel45
             // 
             this.panel45.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(244)))), ((int)(((byte)(247)))));
-            this.panel45.Controls.Add(this.txtQ04);
+            this.panel45.Controls.Add(this.txtQ4);
             this.panel45.Controls.Add(this.label73);
             this.panel45.Controls.Add(this.label74);
             this.panel45.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1736,18 +1736,18 @@ namespace Presentation.Forms
             this.panel45.Size = new System.Drawing.Size(274, 35);
             this.panel45.TabIndex = 21;
             // 
-            // txtQ04
+            // txtQ4
             // 
-            this.txtQ04.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
-            this.txtQ04.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtQ04.ForeColor = System.Drawing.Color.White;
-            this.txtQ04.Location = new System.Drawing.Point(207, 5);
-            this.txtQ04.Margin = new System.Windows.Forms.Padding(5);
-            this.txtQ04.Name = "txtQ04";
-            this.txtQ04.Size = new System.Drawing.Size(62, 25);
-            this.txtQ04.TabIndex = 25;
-            this.txtQ04.Text = "OFF";
-            this.txtQ04.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtQ4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
+            this.txtQ4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtQ4.ForeColor = System.Drawing.Color.White;
+            this.txtQ4.Location = new System.Drawing.Point(207, 5);
+            this.txtQ4.Margin = new System.Windows.Forms.Padding(5);
+            this.txtQ4.Name = "txtQ4";
+            this.txtQ4.Size = new System.Drawing.Size(62, 25);
+            this.txtQ4.TabIndex = 25;
+            this.txtQ4.Text = "OFF";
+            this.txtQ4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label73
             // 
@@ -1771,7 +1771,7 @@ namespace Presentation.Forms
             // 
             // panel46
             // 
-            this.panel46.Controls.Add(this.txtQ03);
+            this.panel46.Controls.Add(this.txtQ3);
             this.panel46.Controls.Add(this.label75);
             this.panel46.Controls.Add(this.label76);
             this.panel46.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1781,18 +1781,18 @@ namespace Presentation.Forms
             this.panel46.Size = new System.Drawing.Size(274, 35);
             this.panel46.TabIndex = 20;
             // 
-            // txtQ03
+            // txtQ3
             // 
-            this.txtQ03.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
-            this.txtQ03.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtQ03.ForeColor = System.Drawing.Color.White;
-            this.txtQ03.Location = new System.Drawing.Point(207, 3);
-            this.txtQ03.Margin = new System.Windows.Forms.Padding(5);
-            this.txtQ03.Name = "txtQ03";
-            this.txtQ03.Size = new System.Drawing.Size(62, 25);
-            this.txtQ03.TabIndex = 24;
-            this.txtQ03.Text = "OFF";
-            this.txtQ03.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtQ3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
+            this.txtQ3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtQ3.ForeColor = System.Drawing.Color.White;
+            this.txtQ3.Location = new System.Drawing.Point(207, 3);
+            this.txtQ3.Margin = new System.Windows.Forms.Padding(5);
+            this.txtQ3.Name = "txtQ3";
+            this.txtQ3.Size = new System.Drawing.Size(62, 25);
+            this.txtQ3.TabIndex = 24;
+            this.txtQ3.Text = "OFF";
+            this.txtQ3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label75
             // 
@@ -1817,7 +1817,7 @@ namespace Presentation.Forms
             // panel47
             // 
             this.panel47.BackColor = System.Drawing.Color.Transparent;
-            this.panel47.Controls.Add(this.txtQ01);
+            this.panel47.Controls.Add(this.txtQ1);
             this.panel47.Controls.Add(this.label77);
             this.panel47.Controls.Add(this.label78);
             this.panel47.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1827,18 +1827,18 @@ namespace Presentation.Forms
             this.panel47.Size = new System.Drawing.Size(274, 35);
             this.panel47.TabIndex = 18;
             // 
-            // txtQ01
+            // txtQ1
             // 
-            this.txtQ01.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
-            this.txtQ01.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtQ01.ForeColor = System.Drawing.Color.White;
-            this.txtQ01.Location = new System.Drawing.Point(207, 5);
-            this.txtQ01.Margin = new System.Windows.Forms.Padding(5);
-            this.txtQ01.Name = "txtQ01";
-            this.txtQ01.Size = new System.Drawing.Size(62, 25);
-            this.txtQ01.TabIndex = 22;
-            this.txtQ01.Text = "OFF";
-            this.txtQ01.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtQ1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
+            this.txtQ1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtQ1.ForeColor = System.Drawing.Color.White;
+            this.txtQ1.Location = new System.Drawing.Point(207, 5);
+            this.txtQ1.Margin = new System.Windows.Forms.Padding(5);
+            this.txtQ1.Name = "txtQ1";
+            this.txtQ1.Size = new System.Drawing.Size(62, 25);
+            this.txtQ1.TabIndex = 22;
+            this.txtQ1.Text = "OFF";
+            this.txtQ1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label77
             // 
@@ -1863,7 +1863,7 @@ namespace Presentation.Forms
             // panel48
             // 
             this.panel48.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(244)))), ((int)(((byte)(247)))));
-            this.panel48.Controls.Add(this.txtQ02);
+            this.panel48.Controls.Add(this.txtQ2);
             this.panel48.Controls.Add(this.label79);
             this.panel48.Controls.Add(this.label80);
             this.panel48.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1873,18 +1873,18 @@ namespace Presentation.Forms
             this.panel48.Size = new System.Drawing.Size(274, 35);
             this.panel48.TabIndex = 19;
             // 
-            // txtQ02
+            // txtQ2
             // 
-            this.txtQ02.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
-            this.txtQ02.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtQ02.ForeColor = System.Drawing.Color.White;
-            this.txtQ02.Location = new System.Drawing.Point(207, 3);
-            this.txtQ02.Margin = new System.Windows.Forms.Padding(5);
-            this.txtQ02.Name = "txtQ02";
-            this.txtQ02.Size = new System.Drawing.Size(62, 25);
-            this.txtQ02.TabIndex = 23;
-            this.txtQ02.Text = "OFF";
-            this.txtQ02.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtQ2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
+            this.txtQ2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtQ2.ForeColor = System.Drawing.Color.White;
+            this.txtQ2.Location = new System.Drawing.Point(207, 3);
+            this.txtQ2.Margin = new System.Windows.Forms.Padding(5);
+            this.txtQ2.Name = "txtQ2";
+            this.txtQ2.Size = new System.Drawing.Size(62, 25);
+            this.txtQ2.TabIndex = 23;
+            this.txtQ2.Text = "OFF";
+            this.txtQ2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label79
             // 
@@ -1909,7 +1909,7 @@ namespace Presentation.Forms
             // panel49
             // 
             this.panel49.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(244)))), ((int)(((byte)(247)))));
-            this.panel49.Controls.Add(this.txtQ00);
+            this.panel49.Controls.Add(this.txtQ0);
             this.panel49.Controls.Add(this.label81);
             this.panel49.Controls.Add(this.label82);
             this.panel49.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1919,18 +1919,18 @@ namespace Presentation.Forms
             this.panel49.Size = new System.Drawing.Size(274, 35);
             this.panel49.TabIndex = 0;
             // 
-            // txtQ00
+            // txtQ0
             // 
-            this.txtQ00.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
-            this.txtQ00.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtQ00.ForeColor = System.Drawing.Color.White;
-            this.txtQ00.Location = new System.Drawing.Point(207, 5);
-            this.txtQ00.Margin = new System.Windows.Forms.Padding(5);
-            this.txtQ00.Name = "txtQ00";
-            this.txtQ00.Size = new System.Drawing.Size(62, 25);
-            this.txtQ00.TabIndex = 21;
-            this.txtQ00.Text = "OFF";
-            this.txtQ00.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtQ0.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(173)))), ((int)(((byte)(181)))), ((int)(((byte)(189)))));
+            this.txtQ0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtQ0.ForeColor = System.Drawing.Color.White;
+            this.txtQ0.Location = new System.Drawing.Point(207, 5);
+            this.txtQ0.Margin = new System.Windows.Forms.Padding(5);
+            this.txtQ0.Name = "txtQ0";
+            this.txtQ0.Size = new System.Drawing.Size(62, 25);
+            this.txtQ0.TabIndex = 21;
+            this.txtQ0.Text = "OFF";
+            this.txtQ0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label81
             // 
@@ -3656,6 +3656,7 @@ namespace Presentation.Forms
             // 
             // timer1
             // 
+            this.timer1.Interval = 300;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
             // FormIOMonitor
@@ -4046,14 +4047,14 @@ namespace Presentation.Forms
         private System.Windows.Forms.TextBox txtQ21;
         private System.Windows.Forms.TextBox txtQ22;
         private System.Windows.Forms.TextBox txtQ20;
-        private System.Windows.Forms.TextBox txtQ07;
-        private System.Windows.Forms.TextBox txtQ06;
-        private System.Windows.Forms.TextBox txtQ05;
-        private System.Windows.Forms.TextBox txtQ04;
-        private System.Windows.Forms.TextBox txtQ03;
-        private System.Windows.Forms.TextBox txtQ01;
-        private System.Windows.Forms.TextBox txtQ02;
-        private System.Windows.Forms.TextBox txtQ00;
+        private System.Windows.Forms.TextBox txtQ7;
+        private System.Windows.Forms.TextBox txtQ6;
+        private System.Windows.Forms.TextBox txtQ5;
+        private System.Windows.Forms.TextBox txtQ4;
+        private System.Windows.Forms.TextBox txtQ3;
+        private System.Windows.Forms.TextBox txtQ1;
+        private System.Windows.Forms.TextBox txtQ2;
+        private System.Windows.Forms.TextBox txtQ0;
         private System.Windows.Forms.TextBox txtI37;
         private System.Windows.Forms.TextBox txtI36;
         private System.Windows.Forms.TextBox txtI35;

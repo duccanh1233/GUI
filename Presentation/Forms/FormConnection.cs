@@ -40,6 +40,8 @@ namespace Presentation.Forms
         }
         private void FormConnection_FormClosing(object sender, FormClosingEventArgs e)
         {
+            System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Timer stopped CONNECTION");
+
             timer1.Stop();
         }
         private Control[] CacOCanLuu()

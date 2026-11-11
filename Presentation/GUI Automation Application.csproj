@@ -302,6 +302,13 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="hsl.ico" />
+    <None Include="Resources\settings__1_-removebg-preview1.png" />
+    <None Include="Resources\settings__1_-removebg-preview.png" />
+    <None Include="Resources\settings_4-removebg-preview1.png" />
+    <None Include="Resources\settings5.png" />
+    <None Include="Resources\settings_4-removebg-preview.png" />
+    <None Include="Resources\settings 4.png" />
+    <None Include="Resources\settings 8.png" />
     <None Include="Resources\home_8-removebg-preview.png" />
     <None Include="Resources\icon-start-green-play-_10-removebg-preview.png" />
     <None Include="Resources\icon-start-green-play-transparent12-removebg-preview.png" />

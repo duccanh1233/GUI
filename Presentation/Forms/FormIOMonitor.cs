@@ -30,7 +30,7 @@ namespace Presentation.Forms
         }
         private void FormIOMonitor_FormClosing(object sender, FormClosingEventArgs e)
         {
-            System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Timer stopped");
+            System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Timer stopped IO MONITOR");
 
             timer1.Stop();
         }
@@ -331,44 +331,80 @@ namespace Presentation.Forms
 
                     int demInputOn = 0;
                     int demOutputOn = 0;
+
+
+                    //Siemens;
                     //// Quét các cổng Input từ I0.0 đến I3.7
-                    for (int byteIdx = 0; byteIdx <= 3; byteIdx++)
+                    //for (int byteIdx = 0; byteIdx <= 3; byteIdx++)
+                    //{
+                    //    for (int bitIdx = 0; bitIdx < 8; bitIdx++)
+                    //    {
+                    //        string address = $"I{byteIdx}.{bitIdx}";
+                    //        bool? status = await ReadPLC.ReadBitAsync(address);
+                    //        if (status == true) demInputOn++;
+                    //        // Tìm TextBox tương ứng trên giao diện (quy ước tên: txtI00, txtI01... txtI37)
+                    //        Control[] matches = this.Controls.Find($"txtI{byteIdx}{bitIdx}", true);
+                    //        if (matches.Length > 0 && matches[0] is TextBox txt)
+                    //        {
+                    //            txt.BackColor = (status == true) ? Color.FromArgb(40, 167, 69) : Color.FromArgb(173, 181, 189);
+                    //            txt.Text = (status == true) ? "ON" : "OFF";
+                    //        }
+                    //    }
+                    //}
+
+                    ////// Quét các cổng Input từ Q0.0 đến Q3.7
+
+                    //for (int byteIdx = 0; byteIdx <= 3; byteIdx++)
+                    //{
+                    //    for (int bitIdx = 0; bitIdx < 8; bitIdx++)
+                    //    {
+                    //        string address = $"Q{byteIdx}.{bitIdx}";
+                    //        bool? status = await ReadPLC.ReadBitAsync(address);
+
+                    //        if (status == true) demOutputOn++;
+                    //        Control[] matches = this.Controls.Find($"txtQ{byteIdx}{bitIdx}", true);
+
+                    //        if (matches.Length > 0 && matches[0] is TextBox txt)
+                    //        {
+                    //            txt.BackColor = (status == true) ? Color.FromArgb(40, 167, 69) : Color.FromArgb(173, 181, 189);
+                    //            txt.Text = (status == true) ? "ON" : "OFF";
+                    //        }
+                    //    }
+                    //}
+
+                    for (int byteIdx = 0; byteIdx <= 7; byteIdx++)
                     {
-                        for (int bitIdx = 0; bitIdx < 8; bitIdx++)
+
+                        string address = $"X{byteIdx}";
+                        bool? status = await ReadPLC.ReadBitAsync(address);
+                        if (status == true) demInputOn++;
+                        Control[] matches = this.Controls.Find($"txtI{byteIdx}", true);
+                        if (matches.Length > 0 && matches[0] is TextBox txt)
                         {
-                            string address = $"I{byteIdx}.{bitIdx}";
-                            bool? status = await ReadPLC.ReadBitAsync(address);
-                            if (status == true) demInputOn++;
-                            // Tìm TextBox tương ứng trên giao diện (quy ước tên: txtI00, txtI01... txtI37)
-                            Control[] matches = this.Controls.Find($"txtI{byteIdx}{bitIdx}", true);
-                            if (matches.Length > 0 && matches[0] is TextBox txt)
-                            {
-                                txt.BackColor = (status == true) ? Color.FromArgb(40, 167, 69) : Color.FromArgb(173, 181, 189);
-                                txt.Text = (status == true) ? "ON" : "OFF";
-                            }
+                            txt.BackColor = (status == true) ? Color.FromArgb(40, 167, 69) : Color.FromArgb(173, 181, 189);
+                            txt.Text = (status == true) ? "ON" : "OFF";
                         }
+
                     }
 
                     //// Quét các cổng Input từ Q0.0 đến Q3.7
 
-                    for (int byteIdx = 0; byteIdx <= 3; byteIdx++)
+                    for (int i = 0; i <= 7; i++)
                     {
-                        for (int bitIdx = 0; bitIdx < 8; bitIdx++)
+
+                        string address = $"Y{i}";
+                        bool? status = await ReadPLC.ReadBitAsync(address);
+
+                        if (status == true) demOutputOn++;
+                        Control[] matches = this.Controls.Find($"txtQ{i}", true);
+
+                        if (matches.Length > 0 && matches[0] is TextBox txt)
                         {
-                            string address = $"Q{byteIdx}.{bitIdx}";
-                            bool? status = await ReadPLC.ReadBitAsync(address);
-
-                            if (status == true) demOutputOn++;
-                            Control[] matches = this.Controls.Find($"txtQ{byteIdx}{bitIdx}", true);
-
-                            if (matches.Length > 0 && matches[0] is TextBox txt)
-                            {
-                                txt.BackColor = (status == true) ? Color.FromArgb(40, 167, 69) : Color.FromArgb(173, 181, 189);
-                                txt.Text = (status == true) ? "ON" : "OFF";
-                            }
+                            txt.BackColor = (status == true) ? Color.FromArgb(40, 167, 69) : Color.FromArgb(173, 181, 189);
+                            txt.Text = (status == true) ? "ON" : "OFF";
                         }
-                    }
 
+                    }
 
                     lblINPUTOn.Text = demInputOn.ToString();
                     lblINPUTOff.Text = (32 - demInputOn).ToString();

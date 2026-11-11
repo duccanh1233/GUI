@@ -50,6 +50,7 @@ namespace Presentation.Forms
         }
         private void FormAutoMode_FormClosing(object sender, FormClosingEventArgs e)
         {
+            System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Timer stopped AUTO");
             timer1.Stop();
         }
         private void timer1_Tick(object sender, EventArgs e)
@@ -60,6 +61,8 @@ namespace Presentation.Forms
 
         private async void FormAutoMode_Load(object sender, EventArgs e)
         {
+            timer1.Start();
+
             CtrlConnectPLC = PLCConnect.Instance.IsConnected;
             if (CtrlConnectPLC == true)
             {
@@ -98,30 +101,30 @@ namespace Presentation.Forms
                 int lastValueNumberErr = -1;
 
 
-
                 bool? lastValueStart = null;
                 bool? lastValuePause = null;
                 bool? lastValueOrrigin = null;
                 bool? lastValueErr = null;
-                bool? lastValuePanelErr = null;
 
 
                 while (true)
                 {
                     // Đọc giá trị từ PLC
-                    short? currentValueEfficiency = await ReadPLC.ReadWorkAsync("MW5");
-                    int? currentValueProduct = await ReadPLC.ReadDWorkAsync("MD20");
-                    float? currentValueCycleTime = await ReadPLC.ReadFloatAsync("MD200");
-                    int? currentValueNumberErr = await ReadPLC.ReadWorkAsync("MW15");
+                    short? currentValueEfficiency = await ReadPLC.ReadWorkAsync("D0");
+                    int? currentValueProduct = await ReadPLC.ReadDWorkAsync("D100");
+                    float? currentValueCycleTime = await ReadPLC.ReadFloatAsync("D200");
+                    int? currentValueNumberErr = await ReadPLC.ReadDWorkAsync("D20");
 
-                    //System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: currentValue MW5 {currentValueHieuSuat}");
+                    //System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: currentValue D0 {currentValueHieuSuat");
 
 
 
 
                     // Kiểm tra xem giá trị có tồn tại và thực sự thay đổi không
-                    if (currentValueEfficiency.Value != lastValueEfficiency || currentValueProduct.Value != lastValueProduct || currentValueCycleTime.Value != lastValueCycleTime ||
-                    currentValueNumberErr.Value != lastValueNumberErr)
+                    if (currentValueEfficiency.HasValue && currentValueEfficiency.Value != lastValueEfficiency ||
+                    currentValueProduct.HasValue && currentValueProduct.Value != lastValueProduct ||
+                    currentValueCycleTime.HasValue && currentValueCycleTime.Value != lastValueCycleTime ||
+                    currentValueNumberErr.HasValue && currentValueNumberErr.Value != lastValueNumberErr)
 
 
                     // Chỉ cập nhật UI khi giá trị thực sự thay đổi
@@ -160,7 +163,7 @@ namespace Presentation.Forms
 
 
 
-                    bool? valueStatusStart = await ReadPLC.ReadBitAsync("Q0.0");
+                    bool? valueStatusStart = await ReadPLC.ReadBitAsync("Y0");
 
                     // Chỉ cập nhật UI khi giá trị thực sự thay đổi
                     if (lastValueStart != valueStatusStart)
@@ -182,7 +185,7 @@ namespace Presentation.Forms
                         }
                     }
 
-                    bool? valueStatusPause = await ReadPLC.ReadBitAsync("Q0.1");
+                    bool? valueStatusPause = await ReadPLC.ReadBitAsync("Y1");
 
                     // Chỉ cập nhật UI khi giá trị thực sự thay đổi
                     if (lastValuePause != valueStatusPause)
@@ -204,7 +207,7 @@ namespace Presentation.Forms
 
 
 
-                    bool? valueStatusOrigin = await ReadPLC.ReadBitAsync("Q0.2");
+                    bool? valueStatusOrigin = await ReadPLC.ReadBitAsync("Y2");
 
                     // Chỉ cập nhật UI khi giá trị thực sự thay đổi
                     if (lastValueOrrigin != valueStatusOrigin)
@@ -223,7 +226,7 @@ namespace Presentation.Forms
                         }
                     }
 
-                    bool? valueStatusErr = await ReadPLC.ReadBitAsync("Q1.5");
+                    bool? valueStatusErr = await ReadPLC.ReadBitAsync("Y3");
 
                     // Chỉ cập nhật UI khi giá trị thực sự thay đổi
                     if (lastValueErr != valueStatusErr)
@@ -334,23 +337,23 @@ namespace Presentation.Forms
 
         private async void btnStartAuto_Click(object sender, EventArgs e)
         {
-            await WritePLC.WriteBitAsync("M0.0", true);
+            await WritePLC.WriteBitAsync("M1", true);
         }
 
         private async void btnPauseAuto_Click(object sender, EventArgs e)
         {
-            await WritePLC.WriteBitAsync("M0.1", true);
+            await WritePLC.WriteBitAsync("M2", true);
         }
 
         private async void btnStopAuto_Click(object sender, EventArgs e)
         {
-            await WritePLC.WriteBitAsync("M0.2", true);
+            await WritePLC.WriteBitAsync("M3", true);
 
         }
 
         private async void btnResetErr_Click(object sender, EventArgs e)
         {
-            await WritePLC.WriteBitAsync("M0.3", true);
+            await WritePLC.WriteBitAsync("M4", true);
         }
     }
 }
