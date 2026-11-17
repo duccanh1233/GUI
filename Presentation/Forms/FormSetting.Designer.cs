@@ -48,37 +48,36 @@ namespace Presentation.Forms
             this.label17 = new System.Windows.Forms.Label();
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             this.panel34 = new System.Windows.Forms.Panel();
+            this.panel27 = new System.Windows.Forms.Panel();
+            this.lblRunning = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
             this.btnStartPositon = new System.Windows.Forms.Button();
             this.panel32 = new System.Windows.Forms.Panel();
             this.button14 = new System.Windows.Forms.Button();
             this.panel26 = new System.Windows.Forms.Panel();
-            this.label40 = new System.Windows.Forms.Label();
-            this.label41 = new System.Windows.Forms.Label();
+            this.lblP4 = new System.Windows.Forms.Label();
+            this.lblSP4 = new System.Windows.Forms.Label();
             this.txtSpeed4 = new System.Windows.Forms.TextBox();
             this.txtPosition4 = new System.Windows.Forms.TextBox();
-            this.label42 = new System.Windows.Forms.Label();
-            this.button13 = new System.Windows.Forms.Button();
+            this.btnPosition4 = new System.Windows.Forms.Button();
             this.panel25 = new System.Windows.Forms.Panel();
-            this.label37 = new System.Windows.Forms.Label();
-            this.label38 = new System.Windows.Forms.Label();
+            this.lblP3 = new System.Windows.Forms.Label();
+            this.lblSP3 = new System.Windows.Forms.Label();
             this.txtSpeed3 = new System.Windows.Forms.TextBox();
             this.txtPosition3 = new System.Windows.Forms.TextBox();
-            this.label39 = new System.Windows.Forms.Label();
-            this.button12 = new System.Windows.Forms.Button();
+            this.btnPosition3 = new System.Windows.Forms.Button();
             this.panel24 = new System.Windows.Forms.Panel();
-            this.label34 = new System.Windows.Forms.Label();
-            this.label35 = new System.Windows.Forms.Label();
+            this.lblP2 = new System.Windows.Forms.Label();
+            this.lblSP2 = new System.Windows.Forms.Label();
             this.txtSpeed2 = new System.Windows.Forms.TextBox();
             this.txtPosition2 = new System.Windows.Forms.TextBox();
-            this.label36 = new System.Windows.Forms.Label();
-            this.button11 = new System.Windows.Forms.Button();
+            this.btnPosition2 = new System.Windows.Forms.Button();
             this.panel7 = new System.Windows.Forms.Panel();
-            this.label33 = new System.Windows.Forms.Label();
-            this.label32 = new System.Windows.Forms.Label();
+            this.lblSP1 = new System.Windows.Forms.Label();
             this.txtSpeed1 = new System.Windows.Forms.TextBox();
             this.txtPosition1 = new System.Windows.Forms.TextBox();
-            this.label31 = new System.Windows.Forms.Label();
-            this.button10 = new System.Windows.Forms.Button();
+            this.lblP1 = new System.Windows.Forms.Label();
+            this.btnPosition1 = new System.Windows.Forms.Button();
             this.txtDec = new System.Windows.Forms.TextBox();
             this.txtAcc = new System.Windows.Forms.TextBox();
             this.label26 = new System.Windows.Forms.Label();
@@ -129,10 +128,10 @@ namespace Presentation.Forms
             this.lbl = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
-            this.panel30 = new System.Windows.Forms.Panel();
+            this.listBoxStatusFormSetting = new System.Windows.Forms.RichTextBox();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.button16 = new System.Windows.Forms.Button();
             this.btnHome = new System.Windows.Forms.Button();
+            this.button16 = new System.Windows.Forms.Button();
             this.label20 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.txtCreepSpeed = new System.Windows.Forms.TextBox();
@@ -151,6 +150,7 @@ namespace Presentation.Forms
             this.panel6.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
             this.panel34.SuspendLayout();
+            this.panel27.SuspendLayout();
             this.panel32.SuspendLayout();
             this.panel26.SuspendLayout();
             this.panel25.SuspendLayout();
@@ -258,12 +258,15 @@ namespace Presentation.Forms
             this.btnJOG1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(171)))), ((int)(((byte)(215)))), ((int)(((byte)(250)))));
             this.btnJOG1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnJOG1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(81)))), ((int)(((byte)(124)))));
-            this.btnJOG1.Location = new System.Drawing.Point(3, 29);
+            this.btnJOG1.Location = new System.Drawing.Point(3, 39);
             this.btnJOG1.Name = "btnJOG1";
             this.btnJOG1.Size = new System.Drawing.Size(129, 61);
             this.btnJOG1.TabIndex = 8;
             this.btnJOG1.Text = "JOG (-)";
             this.btnJOG1.UseVisualStyleBackColor = false;
+            this.btnJOG1.Click += new System.EventHandler(this.btnJOG1_Click);
+            this.btnJOG1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btnJOG1_MouseDown);
+            this.btnJOG1.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btnJOG1_MouseUp);
             // 
             // btnJOG2
             // 
@@ -271,12 +274,15 @@ namespace Presentation.Forms
             this.btnJOG2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(171)))), ((int)(((byte)(215)))), ((int)(((byte)(250)))));
             this.btnJOG2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnJOG2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(81)))), ((int)(((byte)(124)))));
-            this.btnJOG2.Location = new System.Drawing.Point(148, 29);
+            this.btnJOG2.Location = new System.Drawing.Point(148, 39);
             this.btnJOG2.Name = "btnJOG2";
             this.btnJOG2.Size = new System.Drawing.Size(129, 61);
             this.btnJOG2.TabIndex = 7;
             this.btnJOG2.Text = "JOG (+)";
             this.btnJOG2.UseVisualStyleBackColor = false;
+            this.btnJOG2.Click += new System.EventHandler(this.btnJOG2_Click);
+            this.btnJOG2.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btnJOG2_MouseDown);
+            this.btnJOG2.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btnJOG2_MouseUp);
             // 
             // label27
             // 
@@ -339,6 +345,7 @@ namespace Presentation.Forms
             this.btnJogging.Text = "Liên tục (Jogging)";
             this.btnJogging.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnJogging.UseVisualStyleBackColor = false;
+            this.btnJogging.Click += new System.EventHandler(this.btnJogging_Click);
             // 
             // btnInching
             // 
@@ -354,6 +361,7 @@ namespace Presentation.Forms
             this.btnInching.Text = "Nhấn nhả (Inching)";
             this.btnInching.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnInching.UseVisualStyleBackColor = false;
+            this.btnInching.Click += new System.EventHandler(this.btnInching_Click);
             // 
             // label30
             // 
@@ -380,6 +388,7 @@ namespace Presentation.Forms
             this.txtSpeedJog.Name = "txtSpeedJog";
             this.txtSpeedJog.Size = new System.Drawing.Size(260, 25);
             this.txtSpeedJog.TabIndex = 7;
+            this.txtSpeedJog.TextChanged += new System.EventHandler(this.txtSpeedJog_TextChanged);
             // 
             // label29
             // 
@@ -441,8 +450,8 @@ namespace Presentation.Forms
             this.tableLayoutPanel4.Location = new System.Drawing.Point(589, 3);
             this.tableLayoutPanel4.Name = "tableLayoutPanel4";
             this.tableLayoutPanel4.RowCount = 2;
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 82.64209F));
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 17.35791F));
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 78.80184F));
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 21.19816F));
             this.tableLayoutPanel4.Size = new System.Drawing.Size(287, 651);
             this.tableLayoutPanel4.TabIndex = 3;
             // 
@@ -450,12 +459,50 @@ namespace Presentation.Forms
             // 
             this.panel34.BackColor = System.Drawing.Color.White;
             this.panel34.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel34.Controls.Add(this.panel27);
             this.panel34.Controls.Add(this.btnStartPositon);
             this.panel34.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel34.Location = new System.Drawing.Point(3, 541);
+            this.panel34.Location = new System.Drawing.Point(3, 516);
             this.panel34.Name = "panel34";
-            this.panel34.Size = new System.Drawing.Size(281, 107);
+            this.panel34.Size = new System.Drawing.Size(281, 132);
             this.panel34.TabIndex = 9;
+            // 
+            // panel27
+            // 
+            this.panel27.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel27.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(242)))), ((int)(((byte)(205)))));
+            this.panel27.Controls.Add(this.lblRunning);
+            this.panel27.Controls.Add(this.label9);
+            this.panel27.Location = new System.Drawing.Point(9, 4);
+            this.panel27.Name = "panel27";
+            this.panel27.Size = new System.Drawing.Size(264, 52);
+            this.panel27.TabIndex = 9;
+            // 
+            // lblRunning
+            // 
+            this.lblRunning.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRunning.ForeColor = System.Drawing.Color.ForestGreen;
+            this.lblRunning.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblRunning.Location = new System.Drawing.Point(4, 21);
+            this.lblRunning.Margin = new System.Windows.Forms.Padding(0);
+            this.lblRunning.Name = "lblRunning";
+            this.lblRunning.Size = new System.Drawing.Size(258, 23);
+            this.lblRunning.TabIndex = 2;
+            this.lblRunning.Text = "Sẵn sàng (Ready)";
+            this.lblRunning.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label9
+            // 
+            this.label9.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label9.Location = new System.Drawing.Point(4, 3);
+            this.label9.Margin = new System.Windows.Forms.Padding(0);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(213, 30);
+            this.label9.TabIndex = 1;
+            this.label9.Text = "Trạng thái hiện tại:";
             // 
             // btnStartPositon
             // 
@@ -464,12 +511,15 @@ namespace Presentation.Forms
             this.btnStartPositon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(201)))), ((int)(((byte)(27)))));
             this.btnStartPositon.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnStartPositon.ForeColor = System.Drawing.Color.White;
-            this.btnStartPositon.Location = new System.Drawing.Point(12, 28);
+            this.btnStartPositon.Location = new System.Drawing.Point(9, 62);
             this.btnStartPositon.Name = "btnStartPositon";
-            this.btnStartPositon.Size = new System.Drawing.Size(261, 61);
+            this.btnStartPositon.Size = new System.Drawing.Size(264, 60);
             this.btnStartPositon.TabIndex = 2;
             this.btnStartPositon.Text = "CHẠY ĐẾN VỊ TRÍ (START POSITION RUN)";
             this.btnStartPositon.UseVisualStyleBackColor = false;
+            this.btnStartPositon.Click += new System.EventHandler(this.btnStartPositon_Click);
+            this.btnStartPositon.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btnStartPositon_MouseDown);
+            this.btnStartPositon.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btnStartPositon_MouseUp);
             // 
             // panel32
             // 
@@ -492,7 +542,7 @@ namespace Presentation.Forms
             this.panel32.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel32.Location = new System.Drawing.Point(3, 3);
             this.panel32.Name = "panel32";
-            this.panel32.Size = new System.Drawing.Size(281, 532);
+            this.panel32.Size = new System.Drawing.Size(281, 507);
             this.panel32.TabIndex = 8;
             // 
             // button14
@@ -514,43 +564,42 @@ namespace Presentation.Forms
             this.panel26.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel26.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.panel26.Controls.Add(this.label40);
-            this.panel26.Controls.Add(this.label41);
+            this.panel26.Controls.Add(this.lblP4);
+            this.panel26.Controls.Add(this.lblSP4);
             this.panel26.Controls.Add(this.txtSpeed4);
             this.panel26.Controls.Add(this.txtPosition4);
-            this.panel26.Controls.Add(this.label42);
-            this.panel26.Controls.Add(this.button13);
-            this.panel26.Location = new System.Drawing.Point(9, 451);
+            this.panel26.Controls.Add(this.btnPosition4);
+            this.panel26.Location = new System.Drawing.Point(9, 437);
             this.panel26.Name = "panel26";
             this.panel26.Size = new System.Drawing.Size(264, 61);
             this.panel26.TabIndex = 15;
             // 
-            // label40
+            // lblP4
             // 
-            this.label40.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label40.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label40.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label40.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label40.Location = new System.Drawing.Point(157, 4);
-            this.label40.Margin = new System.Windows.Forms.Padding(0);
-            this.label40.Name = "label40";
-            this.label40.Size = new System.Drawing.Size(103, 24);
-            this.label40.TabIndex = 16;
-            this.label40.Text = "Tốc độ (RPM)";
-            this.label40.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblP4.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblP4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblP4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblP4.Location = new System.Drawing.Point(4, 4);
+            this.lblP4.Margin = new System.Windows.Forms.Padding(0);
+            this.lblP4.Name = "lblP4";
+            this.lblP4.Size = new System.Drawing.Size(153, 24);
+            this.lblP4.TabIndex = 18;
+            this.lblP4.Text = "Vị trí 4  Tọa độ (pulse)";
+            this.lblP4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label41
+            // lblSP4
             // 
-            this.label41.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label41.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label41.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label41.Location = new System.Drawing.Point(48, 4);
-            this.label41.Margin = new System.Windows.Forms.Padding(0);
-            this.label41.Name = "label41";
-            this.label41.Size = new System.Drawing.Size(103, 24);
-            this.label41.TabIndex = 15;
-            this.label41.Text = "Tọa độ (pulse)";
-            this.label41.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSP4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblSP4.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSP4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblSP4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblSP4.Location = new System.Drawing.Point(157, 4);
+            this.lblSP4.Margin = new System.Windows.Forms.Padding(0);
+            this.lblSP4.Name = "lblSP4";
+            this.lblSP4.Size = new System.Drawing.Size(103, 24);
+            this.lblSP4.TabIndex = 16;
+            this.lblSP4.Text = "Tốc độ (RPM)";
+            this.lblSP4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtSpeed4
             // 
@@ -561,6 +610,7 @@ namespace Presentation.Forms
             this.txtSpeed4.Name = "txtSpeed4";
             this.txtSpeed4.Size = new System.Drawing.Size(103, 25);
             this.txtSpeed4.TabIndex = 14;
+            this.txtSpeed4.TextChanged += new System.EventHandler(this.txtSpeed4_TextChanged);
             // 
             // txtPosition4
             // 
@@ -570,71 +620,59 @@ namespace Presentation.Forms
             this.txtPosition4.Name = "txtPosition4";
             this.txtPosition4.Size = new System.Drawing.Size(103, 25);
             this.txtPosition4.TabIndex = 13;
+            this.txtPosition4.TextChanged += new System.EventHandler(this.txtPosition4_TextChanged);
             // 
-            // label42
+            // btnPosition4
             // 
-            this.label42.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label42.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label42.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label42.Location = new System.Drawing.Point(4, 4);
-            this.label42.Margin = new System.Windows.Forms.Padding(0);
-            this.label42.Name = "label42";
-            this.label42.Size = new System.Drawing.Size(47, 24);
-            this.label42.TabIndex = 12;
-            this.label42.Text = "Vị trí 4";
-            this.label42.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // button13
-            // 
-            this.button13.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button13.Location = new System.Drawing.Point(0, 0);
-            this.button13.Name = "button13";
-            this.button13.Size = new System.Drawing.Size(264, 61);
-            this.button13.TabIndex = 0;
-            this.button13.UseVisualStyleBackColor = true;
+            this.btnPosition4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnPosition4.Location = new System.Drawing.Point(0, 0);
+            this.btnPosition4.Name = "btnPosition4";
+            this.btnPosition4.Size = new System.Drawing.Size(264, 61);
+            this.btnPosition4.TabIndex = 0;
+            this.btnPosition4.UseVisualStyleBackColor = true;
+            this.btnPosition4.Click += new System.EventHandler(this.btnPosition4_Click);
             // 
             // panel25
             // 
             this.panel25.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel25.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.panel25.Controls.Add(this.label37);
-            this.panel25.Controls.Add(this.label38);
+            this.panel25.Controls.Add(this.lblP3);
+            this.panel25.Controls.Add(this.lblSP3);
             this.panel25.Controls.Add(this.txtSpeed3);
             this.panel25.Controls.Add(this.txtPosition3);
-            this.panel25.Controls.Add(this.label39);
-            this.panel25.Controls.Add(this.button12);
-            this.panel25.Location = new System.Drawing.Point(9, 384);
+            this.panel25.Controls.Add(this.btnPosition3);
+            this.panel25.Location = new System.Drawing.Point(9, 372);
             this.panel25.Name = "panel25";
             this.panel25.Size = new System.Drawing.Size(264, 61);
             this.panel25.TabIndex = 14;
             // 
-            // label37
+            // lblP3
             // 
-            this.label37.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label37.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label37.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label37.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label37.Location = new System.Drawing.Point(157, 4);
-            this.label37.Margin = new System.Windows.Forms.Padding(0);
-            this.label37.Name = "label37";
-            this.label37.Size = new System.Drawing.Size(103, 24);
-            this.label37.TabIndex = 16;
-            this.label37.Text = "Tốc độ (RPM)";
-            this.label37.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblP3.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblP3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblP3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblP3.Location = new System.Drawing.Point(4, 4);
+            this.lblP3.Margin = new System.Windows.Forms.Padding(0);
+            this.lblP3.Name = "lblP3";
+            this.lblP3.Size = new System.Drawing.Size(153, 24);
+            this.lblP3.TabIndex = 18;
+            this.lblP3.Text = "Vị trí 3  Tọa độ (pulse)";
+            this.lblP3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label38
+            // lblSP3
             // 
-            this.label38.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label38.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label38.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label38.Location = new System.Drawing.Point(48, 4);
-            this.label38.Margin = new System.Windows.Forms.Padding(0);
-            this.label38.Name = "label38";
-            this.label38.Size = new System.Drawing.Size(103, 24);
-            this.label38.TabIndex = 15;
-            this.label38.Text = "Tọa độ (pulse)";
-            this.label38.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSP3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblSP3.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSP3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblSP3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblSP3.Location = new System.Drawing.Point(157, 4);
+            this.lblSP3.Margin = new System.Windows.Forms.Padding(0);
+            this.lblSP3.Name = "lblSP3";
+            this.lblSP3.Size = new System.Drawing.Size(103, 24);
+            this.lblSP3.TabIndex = 16;
+            this.lblSP3.Text = "Tốc độ (RPM)";
+            this.lblSP3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtSpeed3
             // 
@@ -645,6 +683,7 @@ namespace Presentation.Forms
             this.txtSpeed3.Name = "txtSpeed3";
             this.txtSpeed3.Size = new System.Drawing.Size(103, 25);
             this.txtSpeed3.TabIndex = 14;
+            this.txtSpeed3.TextChanged += new System.EventHandler(this.txtSpeed3_TextChanged);
             // 
             // txtPosition3
             // 
@@ -654,71 +693,59 @@ namespace Presentation.Forms
             this.txtPosition3.Name = "txtPosition3";
             this.txtPosition3.Size = new System.Drawing.Size(103, 25);
             this.txtPosition3.TabIndex = 13;
+            this.txtPosition3.TextChanged += new System.EventHandler(this.txtPosition3_TextChanged);
             // 
-            // label39
+            // btnPosition3
             // 
-            this.label39.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label39.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label39.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label39.Location = new System.Drawing.Point(4, 4);
-            this.label39.Margin = new System.Windows.Forms.Padding(0);
-            this.label39.Name = "label39";
-            this.label39.Size = new System.Drawing.Size(47, 24);
-            this.label39.TabIndex = 12;
-            this.label39.Text = "Vị trí 3";
-            this.label39.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // button12
-            // 
-            this.button12.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button12.Location = new System.Drawing.Point(0, 0);
-            this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(264, 61);
-            this.button12.TabIndex = 0;
-            this.button12.UseVisualStyleBackColor = true;
+            this.btnPosition3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnPosition3.Location = new System.Drawing.Point(0, 0);
+            this.btnPosition3.Name = "btnPosition3";
+            this.btnPosition3.Size = new System.Drawing.Size(264, 61);
+            this.btnPosition3.TabIndex = 0;
+            this.btnPosition3.UseVisualStyleBackColor = true;
+            this.btnPosition3.Click += new System.EventHandler(this.btnPosition3_Click);
             // 
             // panel24
             // 
             this.panel24.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel24.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.panel24.Controls.Add(this.label34);
-            this.panel24.Controls.Add(this.label35);
+            this.panel24.Controls.Add(this.lblP2);
+            this.panel24.Controls.Add(this.lblSP2);
             this.panel24.Controls.Add(this.txtSpeed2);
             this.panel24.Controls.Add(this.txtPosition2);
-            this.panel24.Controls.Add(this.label36);
-            this.panel24.Controls.Add(this.button11);
-            this.panel24.Location = new System.Drawing.Point(9, 318);
+            this.panel24.Controls.Add(this.btnPosition2);
+            this.panel24.Location = new System.Drawing.Point(9, 307);
             this.panel24.Name = "panel24";
             this.panel24.Size = new System.Drawing.Size(264, 61);
             this.panel24.TabIndex = 13;
             // 
-            // label34
+            // lblP2
             // 
-            this.label34.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label34.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label34.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label34.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label34.Location = new System.Drawing.Point(157, 4);
-            this.label34.Margin = new System.Windows.Forms.Padding(0);
-            this.label34.Name = "label34";
-            this.label34.Size = new System.Drawing.Size(103, 24);
-            this.label34.TabIndex = 16;
-            this.label34.Text = "Tốc độ (RPM)";
-            this.label34.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblP2.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblP2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblP2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblP2.Location = new System.Drawing.Point(4, 4);
+            this.lblP2.Margin = new System.Windows.Forms.Padding(0);
+            this.lblP2.Name = "lblP2";
+            this.lblP2.Size = new System.Drawing.Size(153, 24);
+            this.lblP2.TabIndex = 17;
+            this.lblP2.Text = "Vị trí 2  Tọa độ (pulse)";
+            this.lblP2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label35
+            // lblSP2
             // 
-            this.label35.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label35.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label35.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label35.Location = new System.Drawing.Point(48, 4);
-            this.label35.Margin = new System.Windows.Forms.Padding(0);
-            this.label35.Name = "label35";
-            this.label35.Size = new System.Drawing.Size(103, 24);
-            this.label35.TabIndex = 15;
-            this.label35.Text = "Tọa độ (pulse)";
-            this.label35.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSP2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblSP2.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSP2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblSP2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblSP2.Location = new System.Drawing.Point(157, 4);
+            this.lblSP2.Margin = new System.Windows.Forms.Padding(0);
+            this.lblSP2.Name = "lblSP2";
+            this.lblSP2.Size = new System.Drawing.Size(103, 24);
+            this.lblSP2.TabIndex = 16;
+            this.lblSP2.Text = "Tốc độ (RPM)";
+            this.lblSP2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtSpeed2
             // 
@@ -729,6 +756,7 @@ namespace Presentation.Forms
             this.txtSpeed2.Name = "txtSpeed2";
             this.txtSpeed2.Size = new System.Drawing.Size(103, 25);
             this.txtSpeed2.TabIndex = 14;
+            this.txtSpeed2.TextChanged += new System.EventHandler(this.txtSpeed2_TextChanged);
             // 
             // txtPosition2
             // 
@@ -738,71 +766,46 @@ namespace Presentation.Forms
             this.txtPosition2.Name = "txtPosition2";
             this.txtPosition2.Size = new System.Drawing.Size(103, 25);
             this.txtPosition2.TabIndex = 13;
+            this.txtPosition2.TextChanged += new System.EventHandler(this.txtPosition2_TextChanged);
             // 
-            // label36
+            // btnPosition2
             // 
-            this.label36.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label36.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label36.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label36.Location = new System.Drawing.Point(4, 4);
-            this.label36.Margin = new System.Windows.Forms.Padding(0);
-            this.label36.Name = "label36";
-            this.label36.Size = new System.Drawing.Size(47, 24);
-            this.label36.TabIndex = 12;
-            this.label36.Text = "Vị trí 2";
-            this.label36.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // button11
-            // 
-            this.button11.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button11.Location = new System.Drawing.Point(0, 0);
-            this.button11.Name = "button11";
-            this.button11.Size = new System.Drawing.Size(264, 61);
-            this.button11.TabIndex = 0;
-            this.button11.UseVisualStyleBackColor = true;
+            this.btnPosition2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnPosition2.Location = new System.Drawing.Point(0, 0);
+            this.btnPosition2.Name = "btnPosition2";
+            this.btnPosition2.Size = new System.Drawing.Size(264, 61);
+            this.btnPosition2.TabIndex = 0;
+            this.btnPosition2.UseVisualStyleBackColor = true;
+            this.btnPosition2.Click += new System.EventHandler(this.btnPosition2_Click);
             // 
             // panel7
             // 
             this.panel7.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(232)))), ((int)(((byte)(232)))));
-            this.panel7.Controls.Add(this.label33);
-            this.panel7.Controls.Add(this.label32);
+            this.panel7.Controls.Add(this.lblSP1);
             this.panel7.Controls.Add(this.txtSpeed1);
             this.panel7.Controls.Add(this.txtPosition1);
-            this.panel7.Controls.Add(this.label31);
-            this.panel7.Controls.Add(this.button10);
-            this.panel7.Location = new System.Drawing.Point(9, 251);
+            this.panel7.Controls.Add(this.lblP1);
+            this.panel7.Controls.Add(this.btnPosition1);
+            this.panel7.Location = new System.Drawing.Point(9, 242);
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(264, 61);
             this.panel7.TabIndex = 12;
             // 
-            // label33
+            // lblSP1
             // 
-            this.label33.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label33.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label33.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label33.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label33.Location = new System.Drawing.Point(157, 4);
-            this.label33.Margin = new System.Windows.Forms.Padding(0);
-            this.label33.Name = "label33";
-            this.label33.Size = new System.Drawing.Size(103, 24);
-            this.label33.TabIndex = 16;
-            this.label33.Text = "Tốc độ (RPM)";
-            this.label33.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label32
-            // 
-            this.label32.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label32.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label32.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label32.Location = new System.Drawing.Point(48, 4);
-            this.label32.Margin = new System.Windows.Forms.Padding(0);
-            this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(103, 24);
-            this.label32.TabIndex = 15;
-            this.label32.Text = "Tọa độ (pulse)";
-            this.label32.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSP1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblSP1.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSP1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblSP1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblSP1.Location = new System.Drawing.Point(157, 4);
+            this.lblSP1.Margin = new System.Windows.Forms.Padding(0);
+            this.lblSP1.Name = "lblSP1";
+            this.lblSP1.Size = new System.Drawing.Size(103, 24);
+            this.lblSP1.TabIndex = 16;
+            this.lblSP1.Text = "Tốc độ (RPM)";
+            this.lblSP1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtSpeed1
             // 
@@ -813,6 +816,7 @@ namespace Presentation.Forms
             this.txtSpeed1.Name = "txtSpeed1";
             this.txtSpeed1.Size = new System.Drawing.Size(103, 25);
             this.txtSpeed1.TabIndex = 14;
+            this.txtSpeed1.TextChanged += new System.EventHandler(this.txtSpeed1_TextChanged);
             // 
             // txtPosition1
             // 
@@ -822,28 +826,30 @@ namespace Presentation.Forms
             this.txtPosition1.Name = "txtPosition1";
             this.txtPosition1.Size = new System.Drawing.Size(103, 25);
             this.txtPosition1.TabIndex = 13;
+            this.txtPosition1.TextChanged += new System.EventHandler(this.txtPosition1_TextChanged);
             // 
-            // label31
+            // lblP1
             // 
-            this.label31.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label31.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.label31.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label31.Location = new System.Drawing.Point(4, 4);
-            this.label31.Margin = new System.Windows.Forms.Padding(0);
-            this.label31.Name = "label31";
-            this.label31.Size = new System.Drawing.Size(47, 24);
-            this.label31.TabIndex = 12;
-            this.label31.Text = "Vị trí 1";
-            this.label31.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblP1.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblP1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblP1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblP1.Location = new System.Drawing.Point(4, 4);
+            this.lblP1.Margin = new System.Windows.Forms.Padding(0);
+            this.lblP1.Name = "lblP1";
+            this.lblP1.Size = new System.Drawing.Size(153, 24);
+            this.lblP1.TabIndex = 12;
+            this.lblP1.Text = "Vị trí 1  Tọa độ (pulse)";
+            this.lblP1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // button10
+            // btnPosition1
             // 
-            this.button10.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.button10.Location = new System.Drawing.Point(0, 0);
-            this.button10.Name = "button10";
-            this.button10.Size = new System.Drawing.Size(264, 61);
-            this.button10.TabIndex = 0;
-            this.button10.UseVisualStyleBackColor = true;
+            this.btnPosition1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnPosition1.Location = new System.Drawing.Point(0, 0);
+            this.btnPosition1.Name = "btnPosition1";
+            this.btnPosition1.Size = new System.Drawing.Size(264, 61);
+            this.btnPosition1.TabIndex = 0;
+            this.btnPosition1.UseVisualStyleBackColor = true;
+            this.btnPosition1.Click += new System.EventHandler(this.btnPosition1_Click);
             // 
             // txtDec
             // 
@@ -854,6 +860,7 @@ namespace Presentation.Forms
             this.txtDec.Name = "txtDec";
             this.txtDec.Size = new System.Drawing.Size(108, 25);
             this.txtDec.TabIndex = 11;
+            this.txtDec.TextChanged += new System.EventHandler(this.txtDec_TextChanged);
             // 
             // txtAcc
             // 
@@ -863,6 +870,7 @@ namespace Presentation.Forms
             this.txtAcc.Name = "txtAcc";
             this.txtAcc.Size = new System.Drawing.Size(108, 25);
             this.txtAcc.TabIndex = 10;
+            this.txtAcc.TextChanged += new System.EventHandler(this.txtAcc_TextChanged);
             // 
             // label26
             // 
@@ -901,6 +909,7 @@ namespace Presentation.Forms
             this.txtProfileVelocity.Name = "txtProfileVelocity";
             this.txtProfileVelocity.Size = new System.Drawing.Size(264, 25);
             this.txtProfileVelocity.TabIndex = 7;
+            this.txtProfileVelocity.TextChanged += new System.EventHandler(this.txtProfileVelocity_TextChanged);
             // 
             // label24
             // 
@@ -927,6 +936,7 @@ namespace Presentation.Forms
             this.txtTargetPositon.Name = "txtTargetPositon";
             this.txtTargetPositon.Size = new System.Drawing.Size(264, 25);
             this.txtTargetPositon.TabIndex = 5;
+            this.txtTargetPositon.TextChanged += new System.EventHandler(this.txtTargetPositon_TextChanged);
             // 
             // label23
             // 
@@ -1020,6 +1030,7 @@ namespace Presentation.Forms
             this.btnServoOff.TabIndex = 1;
             this.btnServoOff.Text = "SERVO OFF";
             this.btnServoOff.UseVisualStyleBackColor = false;
+            this.btnServoOff.Click += new System.EventHandler(this.btnServoOff_Click);
             this.btnServoOff.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btnServoOff_MouseDown);
             this.btnServoOff.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btnServoOff_MouseUp);
             // 
@@ -1046,6 +1057,7 @@ namespace Presentation.Forms
             this.btnServoOn.TabIndex = 1;
             this.btnServoOn.Text = "SERVO ON";
             this.btnServoOn.UseVisualStyleBackColor = false;
+            this.btnServoOn.Click += new System.EventHandler(this.btnServoOn_Click);
             this.btnServoOn.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btnServoOn_MouseDown);
             this.btnServoOn.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btnServoOn_MouseUp);
             // 
@@ -1098,7 +1110,7 @@ namespace Presentation.Forms
             this.panel21.Controls.Add(this.label13);
             this.panel21.Location = new System.Drawing.Point(139, 0);
             this.panel21.Name = "panel21";
-            this.panel21.Size = new System.Drawing.Size(130, 38);
+            this.panel21.Size = new System.Drawing.Size(132, 38);
             this.panel21.TabIndex = 2;
             // 
             // panelStatusSSLimitCCW
@@ -1488,26 +1500,27 @@ namespace Presentation.Forms
             this.tableLayoutPanel3.ColumnCount = 1;
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel3.Controls.Add(this.panel30, 0, 1);
+            this.tableLayoutPanel3.Controls.Add(this.listBoxStatusFormSetting, 0, 1);
             this.tableLayoutPanel3.Controls.Add(this.panel5, 0, 0);
             this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel3.Location = new System.Drawing.Point(296, 3);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             this.tableLayoutPanel3.RowCount = 2;
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 66.82027F));
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.17972F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 66.97388F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.02612F));
             this.tableLayoutPanel3.Size = new System.Drawing.Size(287, 651);
             this.tableLayoutPanel3.TabIndex = 5;
             // 
-            // panel30
+            // listBoxStatusFormSetting
             // 
-            this.panel30.BackColor = System.Drawing.Color.White;
-            this.panel30.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.panel30.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel30.Location = new System.Drawing.Point(3, 438);
-            this.panel30.Name = "panel30";
-            this.panel30.Size = new System.Drawing.Size(281, 210);
-            this.panel30.TabIndex = 7;
+            this.listBoxStatusFormSetting.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listBoxStatusFormSetting.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
+            this.listBoxStatusFormSetting.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(42)))), ((int)(((byte)(68)))));
+            this.listBoxStatusFormSetting.Location = new System.Drawing.Point(3, 438);
+            this.listBoxStatusFormSetting.Name = "listBoxStatusFormSetting";
+            this.listBoxStatusFormSetting.Size = new System.Drawing.Size(281, 210);
+            this.listBoxStatusFormSetting.TabIndex = 2;
+            this.listBoxStatusFormSetting.Text = "";
             // 
             // panel5
             // 
@@ -1527,6 +1540,23 @@ namespace Presentation.Forms
             this.panel5.Size = new System.Drawing.Size(281, 429);
             this.panel5.TabIndex = 5;
             // 
+            // btnHome
+            // 
+            this.btnHome.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(220)))), ((int)(((byte)(244)))));
+            this.btnHome.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnHome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(81)))), ((int)(((byte)(124)))));
+            this.btnHome.Location = new System.Drawing.Point(3, 256);
+            this.btnHome.Name = "btnHome";
+            this.btnHome.Size = new System.Drawing.Size(264, 61);
+            this.btnHome.TabIndex = 0;
+            this.btnHome.Text = "ĐẾN VỊ TRÍ GỐC (GO TO HOME)";
+            this.btnHome.UseVisualStyleBackColor = false;
+            this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
+            this.btnHome.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btnHome_MouseDown);
+            this.btnHome.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btnHome_MouseUp);
+            // 
             // button16
             // 
             this.button16.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -1541,22 +1571,6 @@ namespace Presentation.Forms
             this.button16.UseVisualStyleBackColor = false;
             this.button16.Click += new System.EventHandler(this.button16_Click);
             // 
-            // btnHome
-            // 
-            this.btnHome.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(220)))), ((int)(((byte)(244)))));
-            this.btnHome.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnHome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(81)))), ((int)(((byte)(124)))));
-            this.btnHome.Location = new System.Drawing.Point(3, 256);
-            this.btnHome.Name = "btnHome";
-            this.btnHome.Size = new System.Drawing.Size(264, 61);
-            this.btnHome.TabIndex = 0;
-            this.btnHome.Text = "ĐẾN VỊ TRÍ GỐC (GO TO HOME)";
-            this.btnHome.UseVisualStyleBackColor = false;
-            this.btnHome.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btnHome_MouseDown);
-            this.btnHome.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btnHome_MouseUp);
-            // 
             // label20
             // 
             this.label20.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1567,7 +1581,7 @@ namespace Presentation.Forms
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(271, 38);
             this.label20.TabIndex = 1;
-            this.label20.Text = "Tốc độ về gốc (High Speed -RPM):";
+            this.label20.Text = "Tốc độ về gốc (High Speed - RPM):";
             this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label18
@@ -1705,6 +1719,7 @@ namespace Presentation.Forms
             this.panel6.PerformLayout();
             this.tableLayoutPanel4.ResumeLayout(false);
             this.panel34.ResumeLayout(false);
+            this.panel27.ResumeLayout(false);
             this.panel32.ResumeLayout(false);
             this.panel32.PerformLayout();
             this.panel26.ResumeLayout(false);
@@ -1794,7 +1809,6 @@ namespace Presentation.Forms
         private System.Windows.Forms.Label label20;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
-        private System.Windows.Forms.Panel panel30;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel5;
         private System.Windows.Forms.Panel panel6;
@@ -1822,33 +1836,22 @@ namespace Presentation.Forms
         private System.Windows.Forms.Button btnJogging;
         private System.Windows.Forms.Button btnInching;
         private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Button button10;
-        private System.Windows.Forms.Label label33;
-        private System.Windows.Forms.Label label32;
+        private System.Windows.Forms.Button btnPosition1;
         private System.Windows.Forms.TextBox txtSpeed1;
         private System.Windows.Forms.TextBox txtPosition1;
-        private System.Windows.Forms.Label label31;
+        private System.Windows.Forms.Label lblP1;
         private System.Windows.Forms.Panel panel26;
-        private System.Windows.Forms.Label label40;
-        private System.Windows.Forms.Label label41;
         private System.Windows.Forms.TextBox txtSpeed4;
         private System.Windows.Forms.TextBox txtPosition4;
-        private System.Windows.Forms.Label label42;
-        private System.Windows.Forms.Button button13;
+        private System.Windows.Forms.Button btnPosition4;
         private System.Windows.Forms.Panel panel25;
-        private System.Windows.Forms.Label label37;
-        private System.Windows.Forms.Label label38;
         private System.Windows.Forms.TextBox txtSpeed3;
         private System.Windows.Forms.TextBox txtPosition3;
-        private System.Windows.Forms.Label label39;
-        private System.Windows.Forms.Button button12;
+        private System.Windows.Forms.Button btnPosition3;
         private System.Windows.Forms.Panel panel24;
-        private System.Windows.Forms.Label label34;
-        private System.Windows.Forms.Label label35;
         private System.Windows.Forms.TextBox txtSpeed2;
         private System.Windows.Forms.TextBox txtPosition2;
-        private System.Windows.Forms.Label label36;
-        private System.Windows.Forms.Button button11;
+        private System.Windows.Forms.Button btnPosition2;
         private System.Windows.Forms.Button button16;
         private System.Windows.Forms.Button button15;
         private System.Windows.Forms.Button button14;
@@ -1857,5 +1860,16 @@ namespace Presentation.Forms
         private System.Windows.Forms.Panel panelStatusSSLimitCW;
         private System.Windows.Forms.Panel panelReady;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lblP4;
+        private System.Windows.Forms.Label lblSP4;
+        private System.Windows.Forms.Label lblP3;
+        private System.Windows.Forms.Label lblSP3;
+        private System.Windows.Forms.Label lblP2;
+        private System.Windows.Forms.Label lblSP2;
+        private System.Windows.Forms.Label lblSP1;
+        private System.Windows.Forms.Panel panel27;
+        private System.Windows.Forms.Label lblRunning;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.RichTextBox listBoxStatusFormSetting;
     }
 }

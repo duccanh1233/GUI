@@ -30,25 +30,82 @@ namespace Presentation.Forms
 
         private async void button1_Click(object sender, EventArgs e)
         {
-
+            AddFormSettingHistory("XÓA LỖI");
         }
         bool CtrlConnectPLC = false;
+
 
         private void FormSetting_Load(object sender, EventArgs e)
         {
             txtHighSpeed.Enabled = false;
             txtSpeedJog.Enabled = false;
             txtCreepSpeed.Enabled = false;
+            txtTargetPositon.Enabled = false;
+            txtProfileVelocity.Enabled = false;
+            txtAcc.Enabled = false;
+            txtDec.Enabled = false;
+            txtPosition1.Enabled = false;
+            txtSpeed1.Enabled = false;
+            txtPosition2.Enabled = false;
+            txtSpeed2.Enabled = false;
+            txtPosition3.Enabled = false;
+            txtSpeed3.Enabled = false;
+            txtPosition4.Enabled = false;
+            txtSpeed4.Enabled = false;
+
+
+
+
             CtrlConnectPLC = PLCConnect.Instance.IsConnected;
             if (CtrlConnectPLC == true)
             {
-
                 ReadWirte_FormSetting_Async();
-
-
+            }
+            // Load lịch sử từ file khi form được tải
+            if (File.Exists(_duongDanLichSu))
+            {
+                string[] cacDong = File.ReadAllLines(_duongDanLichSu);
+                foreach (string dong in cacDong)
+                {
+                    listBoxStatusFormSetting.AppendText(dong + "\n");
+                }
+                listBoxStatusFormSetting.ScrollToCaret();
             }
         }
+        // Đường dẫn đến file lưu lịch sử
+        private string _duongDanLichSu = Path.Combine(Application.StartupPath, "lichsu_formsetting.txt");
 
+        public void AddFormSettingHistory(string statusDescription, string type = "INFO")
+        {
+            string timeStamp = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+            string logEntry = $"[{timeStamp}] {statusDescription}";
+
+
+            // Ghi thêm vào file, để tắt app mở lại vẫn còn
+
+            Color logColor = Color.FromArgb(15, 42, 68);
+
+            if (type == "WARN") { logColor = Color.Yellow; }
+            else if (type == "ERROR") { logColor = Color.Red; }
+            else if (type == "SUCCESS") { logColor = Color.LightSkyBlue; }
+
+
+            listBoxStatusFormSetting.SelectionStart = listBoxStatusFormSetting.TextLength;
+            listBoxStatusFormSetting.SelectionColor = logColor; // Áp dụng màu đã chọn
+            listBoxStatusFormSetting.AppendText(logEntry + "\n"); // Thêm văn bản và xuống dòng
+            listBoxStatusFormSetting.ScrollToCaret();
+            //Lưu vào file
+            File.AppendAllText(_duongDanLichSu, logEntry + Environment.NewLine);
+
+            //// Xóa hết nội dung đang hiện trên form
+            //listBoxStatusFormSetting.Clear();
+
+            //// Xóa luôn file đã lưu, không thì mở app lên nó sẽ nạp lại từ file
+            //if (File.Exists(_duongDanLichSu))
+            //{
+            //    File.Delete(_duongDanLichSu);
+            //}
+        }
 
 
 
@@ -62,6 +119,7 @@ namespace Presentation.Forms
                 int lastValueStatusHome = -1;
                 float lastValueHighSpeed = -1;
                 float lastValueCreepSpeed = -1;
+                int lastValueStatusRunning = -1;
 
 
                 bool? lastValuePanelReadySV = null;
@@ -111,15 +169,18 @@ namespace Presentation.Forms
                     }
                     int? currentValueldlErrCode = await ReadPLC.ReadWorkAsync("D520");
                     int? currentValueStatusHome = await ReadPLC.ReadWorkAsync("D550");
+                    int? currentValueStatusRunning = await ReadPLC.ReadWorkAsync("D605");
 
 
                     if (currentValueldlErrCode.HasValue && currentValueldlErrCode.Value != lastValueldlErrCode ||
-                        currentValueStatusHome.HasValue && currentValueStatusHome.Value != lastValueStatusHome
+                        currentValueStatusHome.HasValue && currentValueStatusHome.Value != lastValueStatusHome ||
+                        currentValueStatusRunning.HasValue && currentValueStatusRunning.Value != lastValueStatusRunning
                     )
                     {
 
                         lastValueldlErrCode = currentValueldlErrCode.Value;
                         lastValueStatusHome = currentValueStatusHome.Value;
+                        lastValueStatusRunning = currentValueStatusRunning.Value;
 
                         if (!this.IsDisposed && this.IsHandleCreated)
                         {
@@ -191,8 +252,28 @@ namespace Presentation.Forms
                                         btnHome.ForeColor = Color.White;
 
                                         break;
+                                }
 
 
+                                switch (currentValueStatusRunning)
+                                {
+                                    case 0:
+
+                                        lblRunning.Text = "Sẵn sàng (Ready)";
+                                        lblRunning.ForeColor = Color.ForestGreen;
+                                        break;
+                                    case 1:
+
+                                        lblRunning.Text = "Đang chạy (Running) ";
+                                        lblRunning.ForeColor = Color.FromArgb(230, 126, 0);
+
+                                        break;
+
+                                    case 2:
+
+                                        lblRunning.Text = "Đã tới vị trí hoàn thành (Done)";
+                                        lblRunning.ForeColor = Color.ForestGreen;
+                                        break;
                                 }
                             }));
 
@@ -319,7 +400,6 @@ namespace Presentation.Forms
         private async void btnServoOn_MouseUp(object sender, MouseEventArgs e)
         {
             await WritePLC.WriteBitAsync("M13", false);
-
         }
 
         private async void btnServoOff_MouseDown(object sender, MouseEventArgs e)
@@ -354,10 +434,49 @@ namespace Presentation.Forms
 
             }
         }
-
-        private void button14_Click(object sender, EventArgs e)
+        bool controlButtonPressed3 = true;
+        private async void button14_Click(object sender, EventArgs e)
         {
+            controlButtonPressed3 = !controlButtonPressed3;
 
+            if (controlButtonPressed3)
+            {
+                button14.BackColor = Color.FromArgb(232, 232, 232);
+
+                txtTargetPositon.Enabled = false;
+                txtProfileVelocity.Enabled = false;
+                txtAcc.Enabled = false;
+                txtDec.Enabled = false;
+                txtPosition1.Enabled = false;
+                txtSpeed1.Enabled = false;
+                txtPosition2.Enabled = false;
+                txtSpeed2.Enabled = false;
+                txtPosition3.Enabled = false;
+                txtSpeed3.Enabled = false;
+                txtPosition4.Enabled = false;
+                txtSpeed4.Enabled = false;
+            }
+            else
+            {
+
+                button14.BackColor = Color.FromArgb(255, 242, 205);
+
+                txtTargetPositon.Enabled = true;
+                txtProfileVelocity.Enabled = true;
+                txtAcc.Enabled = true;
+                txtDec.Enabled = true;
+                txtPosition1.Enabled = true;
+                txtSpeed1.Enabled = true;
+                txtPosition2.Enabled = true;
+                txtSpeed2.Enabled = true;
+                txtPosition3.Enabled = true;
+                txtSpeed3.Enabled = true;
+                txtPosition4.Enabled = true;
+                txtSpeed4.Enabled = true;
+                await ChonVitri(0);
+                await ResetTatCaVitri();
+
+            }
         }
         bool controlButtonPressed2 = true;
         private void button15_Click(object sender, EventArgs e)
@@ -402,6 +521,432 @@ namespace Presentation.Forms
         private async void btnHome_MouseUp(object sender, MouseEventArgs e)
         {
             await WritePLC.WriteBitAsync("M15", false);
+        }
+
+        private async void txtTargetPositon_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtTargetPositon.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D550", value);
+        }
+
+        private async void txtProfileVelocity_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtProfileVelocity.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D555", value);
+        }
+
+        private async void txtAcc_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtAcc.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D560", value);
+        }
+
+        private async void txtDec_TextChanged(object sender, EventArgs e)
+        {
+
+            if (!float.TryParse(txtDec.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D565", value);
+
+        }
+
+        private async void txtPosition1_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtPosition1.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D565", value);
+        }
+
+        private async void txtSpeed1_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtSpeed1.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D570", value);
+        }
+
+        private async void txtPosition2_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtPosition2.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D575", value);
+        }
+
+        private async void txtSpeed2_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtSpeed2.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D580", value);
+        }
+
+        private async void txtPosition3_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtPosition3.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D585", value);
+        }
+
+        private async void txtSpeed3_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtSpeed3.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D590", value);
+        }
+
+
+
+        private async void txtPosition4_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtPosition4.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D595", value);
+        }
+
+        private async void txtSpeed4_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtSpeed4.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D600", value);
+        }
+
+        private void btnStartPositon_Click(object sender, EventArgs e)
+        {
+            AddFormSettingHistory($"RUN POSITION {PositionSelected} ");
+
+        }
+
+        private void btnServoOn_Click(object sender, EventArgs e)
+        {
+            AddFormSettingHistory("BẬT SERVO");
+
+        }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            AddFormSettingHistory("VỀ VỊ TRÍ HOME");
+
+        }
+
+        private async void btnStartPositon_MouseDown(object sender, MouseEventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M20", true);
+        }
+
+        private async void btnStartPositon_MouseUp(object sender, MouseEventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M20", false);
+        }
+
+
+
+        private async void btnPosition1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                await ChonVitri(1);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Lỗi chọn vị trí 1: {ex.Message}");
+            }
+        }
+
+        private async void btnPosition2_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                await ChonVitri(2);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Lỗi chọn vị trí 2: {ex.Message}");
+            }
+        }
+
+        private async void btnPosition3_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                await ChonVitri(3);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Lỗi chọn vị trí 3: {ex.Message}");
+            }
+        }
+
+        private async void btnPosition4_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                await ChonVitri(4);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Lỗi chọn vị trí 4: {ex.Message}");
+            }
+        }
+        //Async task để await việc reset tất cả các vị trí và cập nhật giao diện người dùng một cách an toàn.
+        //Async viod không chờ sẽ thực hiện liền.
+        private async Task ResetTatCaVitri()
+        {
+            await WritePLC.WriteBitAsync("M605", false);
+            await WritePLC.WriteBitAsync("M610", false);
+            await WritePLC.WriteBitAsync("M615", false);
+            await WritePLC.WriteBitAsync("M620", false);
+
+            btnPosition1.BackColor = Color.FromArgb(232, 232, 232);
+            lblP1.BackColor = Color.FromArgb(232, 232, 232);
+            lblSP1.BackColor = Color.FromArgb(232, 232, 232);
+            lblP1.ForeColor = Color.FromArgb(15, 23, 42);
+            lblSP1.ForeColor = Color.FromArgb(15, 23, 42);
+            txtPosition1.BackColor = Color.White;
+            txtSpeed1.BackColor = Color.White;
+            lblP1.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            lblSP1.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            txtPosition1.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            txtSpeed1.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+
+
+
+
+            btnPosition2.BackColor = Color.FromArgb(232, 232, 232);
+            lblP2.BackColor = Color.FromArgb(232, 232, 232);
+            lblSP2.BackColor = Color.FromArgb(232, 232, 232);
+            lblP2.ForeColor = Color.FromArgb(15, 23, 42);
+            lblSP2.ForeColor = Color.FromArgb(15, 23, 42);
+            txtPosition2.BackColor = Color.White;
+            txtSpeed2.BackColor = Color.White;
+            lblP2.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            lblSP2.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            txtPosition2.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            txtSpeed2.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+
+
+
+            btnPosition3.BackColor = Color.FromArgb(232, 232, 232);
+            lblP3.BackColor = Color.FromArgb(232, 232, 232);
+            lblSP3.BackColor = Color.FromArgb(232, 232, 232);
+            lblP3.ForeColor = Color.FromArgb(15, 23, 42);
+            lblSP3.ForeColor = Color.FromArgb(15, 23, 42);
+            txtPosition3.BackColor = Color.White;
+            txtSpeed3.BackColor = Color.White;
+            lblP3.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            lblSP3.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            txtPosition3.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            txtSpeed3.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+
+
+            btnPosition4.BackColor = Color.FromArgb(232, 232, 232);
+            lblP4.BackColor = Color.FromArgb(232, 232, 232);
+            lblSP4.BackColor = Color.FromArgb(232, 232, 232);
+            lblP4.ForeColor = Color.FromArgb(15, 23, 42);
+            lblSP4.ForeColor = Color.FromArgb(15, 23, 42);
+            txtPosition4.BackColor = Color.White;
+            txtSpeed4.BackColor = Color.White;
+            lblP4.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            lblSP4.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            txtPosition4.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            txtSpeed4.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+
+
+        }
+        int PositionSelected = 0;
+        private async Task ChonVitri(int GetsoVitri)
+        {
+            PositionSelected = GetsoVitri;
+            if (controlButtonPressed3)
+            {
+                await ResetTatCaVitri();
+
+                switch (GetsoVitri)
+                {
+                    case 1:
+                        await WritePLC.WriteBitAsync("M605", true);
+
+                        btnPosition1.BackColor = Color.FromArgb(192, 227, 255);
+                        lblP1.BackColor = Color.FromArgb(192, 227, 255);
+                        lblSP1.BackColor = Color.FromArgb(192, 227, 255);
+                        lblP1.ForeColor = Color.FromArgb(31, 81, 124);
+                        lblSP1.ForeColor = Color.FromArgb(31, 81, 124);
+                        txtPosition1.BackColor = Color.FromArgb(128, 190, 249);
+                        txtSpeed1.BackColor = Color.FromArgb(128, 190, 249);
+                        lblP1.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        lblSP1.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        txtPosition1.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        txtSpeed1.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+
+
+                        break;
+                    case 2:
+                        await WritePLC.WriteBitAsync("M610", true);
+
+                        btnPosition2.BackColor = Color.FromArgb(192, 227, 255);
+                        lblP2.BackColor = Color.FromArgb(192, 227, 255);
+                        lblSP2.BackColor = Color.FromArgb(192, 227, 255);
+                        lblP2.ForeColor = Color.FromArgb(31, 81, 124);
+                        lblSP2.ForeColor = Color.FromArgb(31, 81, 124);
+                        txtPosition2.BackColor = Color.FromArgb(128, 190, 249);
+                        txtSpeed2.BackColor = Color.FromArgb(128, 190, 249);
+                        lblP2.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        lblSP2.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        txtPosition2.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        txtSpeed2.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+
+                        break;
+                    case 3:
+                        await WritePLC.WriteBitAsync("M615", true);
+
+                        btnPosition3.BackColor = Color.FromArgb(192, 227, 255);
+                        lblP3.BackColor = Color.FromArgb(192, 227, 255);
+                        lblSP3.BackColor = Color.FromArgb(192, 227, 255);
+                        lblP3.ForeColor = Color.FromArgb(31, 81, 124);
+                        lblSP3.ForeColor = Color.FromArgb(31, 81, 124);
+                        txtPosition3.BackColor = Color.FromArgb(128, 190, 249);
+                        txtSpeed3.BackColor = Color.FromArgb(128, 190, 249);
+                        lblP3.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        lblSP3.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        txtPosition3.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        txtSpeed3.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+
+                        break;
+                    case 4:
+                        await WritePLC.WriteBitAsync("M620", true);
+
+                        btnPosition4.BackColor = Color.FromArgb(192, 227, 255);
+                        lblP4.BackColor = Color.FromArgb(192, 227, 255);
+                        lblSP4.BackColor = Color.FromArgb(192, 227, 255);
+                        lblP4.ForeColor = Color.FromArgb(31, 81, 124);
+                        lblSP4.ForeColor = Color.FromArgb(31, 81, 124);
+                        txtPosition4.BackColor = Color.FromArgb(128, 190, 249);
+                        txtSpeed4.BackColor = Color.FromArgb(128, 190, 249);
+                        lblP4.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        lblSP4.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        txtPosition4.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                        txtSpeed4.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+
+                        break;
+                }
+            }
+        }
+
+        private async void txtSpeedJog_TextChanged(object sender, EventArgs e)
+        {
+            if (!float.TryParse(txtTargetPositon.Text, out float value))
+                return;
+
+            await WritePLC.WriteDWordFloatAsync("D625", value);
+        }
+
+        private async void btnJOG1_MouseDown(object sender, MouseEventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M630", true);
+
+        }
+
+        private async void btnJOG1_MouseUp(object sender, MouseEventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M630", false);
+
+        }
+
+        private async void btnJOG2_MouseDown(object sender, MouseEventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M635", true);
+        }
+
+        private async void btnJOG2_MouseUp(object sender, MouseEventArgs e)
+        {
+            await WritePLC.WriteBitAsync("M635", false);
+        }
+
+        private async void btnJogging_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                await ChonCheDoChayJogg(1);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Chế độ chay 1: {ex.Message}");
+            }
+        }
+
+        private async void btnInching_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                await ChonCheDoChayJogg(2);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Chế độ chay 2: {ex.Message}");
+            }
+
+        }
+        private async Task ResetTatCaCheDoChay()
+        {
+            await WritePLC.WriteBitAsync("M640", false);
+            await WritePLC.WriteBitAsync("M645", false);
+            btnJogging.BackColor = Color.FromArgb(232, 232, 232);
+            btnInching.BackColor = Color.FromArgb(232, 232, 232);
+            btnJogging.ForeColor = Color.FromArgb(15, 23, 42);
+            btnInching.ForeColor = Color.FromArgb(15, 23, 42);
+            btnJogging.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+            btnInching.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold);
+
+        }
+        private async Task ChonCheDoChayJogg(int GetcheDoChay)
+        {
+            await ResetTatCaCheDoChay();
+            switch (GetcheDoChay)
+            {
+                case 1:
+                    await WritePLC.WriteBitAsync("M640", true);
+                    btnJogging.BackColor = Color.FromArgb(192, 220, 244);
+                    btnJogging.ForeColor = Color.FromArgb(31, 81, 124);
+                    btnJogging.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+
+                    break;
+                case 2:
+                    await WritePLC.WriteBitAsync("M645", true);
+                    btnInching.BackColor = Color.FromArgb(192, 220, 244);
+                    btnInching.ForeColor = Color.FromArgb(31, 81, 124);
+                    btnInching.Font = new Font("Segoe UI", 9.75f, FontStyle.Bold);
+                    break;
+            }
+        }
+
+        private void btnServoOff_Click(object sender, EventArgs e)
+        {
+            AddFormSettingHistory("TẮT SERVO");
+
+        }
+
+        private void btnJOG1_Click(object sender, EventArgs e)
+        {
+            AddFormSettingHistory("JOG--");
+
+        }
+
+        private void btnJOG2_Click(object sender, EventArgs e)
+        {
+            AddFormSettingHistory("JOG++");
+
         }
     }
 }

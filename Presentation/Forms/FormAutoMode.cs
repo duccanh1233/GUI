@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -71,25 +72,53 @@ namespace Presentation.Forms
             }
 
             //timer1.Start();
-            AddMachineHistory("Người vận hành bấm nút [START AUTO].", "INFO");
+
+            // Load lịch sử từ file khi form được tải
+            if (File.Exists(_duongDanLichSu))
+            {
+                string[] cacDong = File.ReadAllLines(_duongDanLichSu);
+                foreach (string dong in cacDong)
+                {
+                    Color mauDong = Color.FromArgb(15, 42, 68);
+
+                    // Dòng nào có chữ CẢNH BÁO hoặc Lỗi thì tô đỏ lại
+                    if (dong.Contains("CẢNH BÁO") || dong.Contains("Lỗi"))
+                    {
+                        mauDong = Color.Red;
+                    }
+
+                    listBoxStatusMC.SelectionStart = listBoxStatusMC.TextLength;
+                    listBoxStatusMC.SelectionColor = mauDong;
+                    listBoxStatusMC.AppendText(dong + "\n");
+                }
+                listBoxStatusMC.ScrollToCaret();
+            }
+
+            //AddMachineHistory("Người vận hành bấm nút [START AUTO].", "INFO");
 
         }
+        private string _duongDanLichSu = Path.Combine(Application.StartupPath, "lichsu_formAuto.txt");
 
-        //private async void Read_Bit_Async()
-        //{
-        //    await Task.Run(async () =>
-        //    {
-        //        bool? valueStatusStart = await ReadPLC.ReadBitAsync("Q0.0");
-        //        while (true)
-        //        {
-        //            this.Invoke(new Action(() =>
-        //            {
-        //                btnStartAuto.BackColor = valueStatusStart == true ? Color.FromArgb(200, 200, 200) : Color.FromArgb(46, 177, 89);
-        //            }));
-        //        }
-        //    });
-        //}
+        public void AddMachineHistory(string statusDescription, string type = "INFO")
+        {
+            string timeStamp = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+            string logEntry = $"[{timeStamp}] {statusDescription}";
 
+            Color logColor = Color.FromArgb(15, 42, 68);
+
+            if (type == "WARN") { logColor = Color.Yellow; }
+            else if (type == "ERROR") { logColor = Color.Red; }
+            else if (type == "SUCCESS") { logColor = Color.LightSkyBlue; }
+
+
+            listBoxStatusMC.SelectionStart = listBoxStatusMC.TextLength;
+            listBoxStatusMC.SelectionColor = logColor; // Áp dụng màu đã chọn
+            listBoxStatusMC.AppendText(logEntry + "\n"); // Thêm văn bản và xuống dòng
+            listBoxStatusMC.ScrollToCaret();
+
+            File.AppendAllText(_duongDanLichSu, logEntry + Environment.NewLine);
+
+        }
 
         private async void Read_FormAuto_Async()
         {
@@ -291,23 +320,7 @@ namespace Presentation.Forms
         }
 
 
-        public void AddMachineHistory(string statusDescription, string type = "INFO")
-        {
-            string timeStamp = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
-            string logEntry = $"[{timeStamp}] {statusDescription}";
 
-            Color logColor = Color.FromArgb(15, 42, 68);
-
-            if (type == "WARN") { logColor = Color.Yellow; }
-            else if (type == "ERROR") { logColor = Color.Red; }
-            else if (type == "SUCCESS") { logColor = Color.LightSkyBlue; }
-
-
-            listBoxStatusMC.SelectionStart = listBoxStatusMC.TextLength;
-            listBoxStatusMC.SelectionColor = logColor; // Áp dụng màu đã chọn
-            listBoxStatusMC.AppendText(logEntry + "\n"); // Thêm văn bản và xuống dòng
-            listBoxStatusMC.ScrollToCaret();
-        }
 
         private void txtTestMC_TextChanged(object sender, EventArgs e)
         {
