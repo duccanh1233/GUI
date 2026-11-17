@@ -130,6 +130,24 @@ namespace Presentation.Forms
                 bool? lastValuePanelSSLimitCCW = null;
 
 
+                float lastValuePosition1 = -1;
+                float lastValuePosition2 = -1;
+                float lastValuePosition3 = -1;
+                float lastValuePosition4 = -1;
+
+                float lastValueSpeed1 = -1;
+                float lastValueSpeed2 = -1;
+                float lastValueSpeed3 = -1;
+                float lastValueSpeed4 = -1;
+
+                float lastValueACC = -1;
+                float lastValueDEC = -1;
+
+                float lastSpeedJog = -1;
+
+                float lastValueTargetPosition = -1;
+                float lastValueProfileVelocitySpeed = -1;
+
                 while (true)
                 {
 
@@ -139,19 +157,74 @@ namespace Presentation.Forms
                     float? currentValueHighSpeed = await ReadPLC.ReadFloatAsync("D530");
                     float? currentValueCreepSpeed = await ReadPLC.ReadFloatAsync("D540");
 
+                    float? currentValueTargetPosition = await ReadPLC.ReadFloatAsync("D550");
+                    float? currentValueProfileVelocitySpeed = await ReadPLC.ReadFloatAsync("D555");
+
+                    float? currentValueACC = await ReadPLC.ReadFloatAsync("D560");
+                    float? currentValueDEC = await ReadPLC.ReadFloatAsync("D562");
+
+                    float? currentValuePostion1 = await ReadPLC.ReadFloatAsync("D565");
+                    float? currentValueSpeed1 = await ReadPLC.ReadFloatAsync("D570");
+
+                    float? currentValuePosition2 = await ReadPLC.ReadFloatAsync("D575");
+                    float? currentValueSpeed2 = await ReadPLC.ReadFloatAsync("D580");
+
+                    float? currentValuePosition3 = await ReadPLC.ReadFloatAsync("D585");
+                    float? currentValueSpeed3 = await ReadPLC.ReadFloatAsync("D590");
+
+                    float? currentValuePosition4 = await ReadPLC.ReadFloatAsync("D595");
+                    float? currentValueSpeed4 = await ReadPLC.ReadFloatAsync("D600");
+
+                    float? currentValueSpeedJog = await ReadPLC.ReadFloatAsync("D625");
+
+
                     //txtHighSpeed.Text = (await ReadPLC.ReadFloatAsync("D530"))?.ToString() ?? "";
                     //txtCreepSpeed.Text = (await ReadPLC.ReadFloatAsync("D540"))?.ToString() ?? "";
 
 
 
                     if (currentValueCurrentPosition.HasValue && currentValueCurrentPosition.Value != lastValueCurrentPosition ||
-                        currentValueCurrentMoMen.HasValue && currentValueCurrentMoMen.Value != lastValueCurrentMoMen
+                        currentValueCurrentMoMen.HasValue && currentValueCurrentMoMen.Value != lastValueCurrentMoMen ||
+                        currentValuePostion1.HasValue && currentValuePostion1.Value != lastValuePosition1 ||
+                        currentValueSpeed1.HasValue && currentValueSpeed1.Value != lastValueSpeed1 ||
+                        currentValuePosition2.HasValue && currentValuePosition2.Value != lastValuePosition2 ||
+                        currentValueSpeed2.HasValue && currentValueSpeed2.Value != lastValueSpeed2 ||
+                        currentValuePosition3.HasValue && currentValuePosition3.Value != lastValuePosition3 ||
+                        currentValueSpeed3.HasValue && currentValueSpeed3.Value != lastValueSpeed3 ||
+                        currentValuePosition4.HasValue && currentValuePosition4.Value != lastValuePosition4 ||
+                        currentValueSpeed4.HasValue && currentValueSpeed4.Value != lastValueSpeed4 ||
+                        currentValueACC.HasValue && currentValueACC.Value != lastValueACC ||
+                        currentValueDEC.HasValue && currentValueDEC.Value != lastValueDEC ||
+                        currentValueSpeedJog.HasValue && currentValueSpeedJog.Value != lastSpeedJog ||
+                        currentValueTargetPosition.HasValue && currentValueTargetPosition.Value != lastValueTargetPosition ||
+                        currentValueProfileVelocitySpeed.HasValue && currentValueProfileVelocitySpeed.Value != lastValueProfileVelocitySpeed
                     )
                     {
                         lastValueCurrentPosition = currentValueCurrentPosition.Value;
                         lastValueCurrentMoMen = currentValueCurrentMoMen.Value;
+
                         lastValueHighSpeed = currentValueHighSpeed.Value;
                         lastValueCreepSpeed = currentValueCreepSpeed.Value;
+
+                        lastValuePosition1 = currentValuePostion1.Value;
+                        lastValueSpeed1 = currentValueSpeed1.Value;
+
+                        lastValuePosition2 = currentValuePosition2.Value;
+                        lastValueSpeed2 = currentValueSpeed2.Value;
+
+                        lastValuePosition3 = currentValuePosition3.Value;
+                        lastValueSpeed3 = currentValueSpeed3.Value;
+
+                        lastValuePosition4 = currentValuePosition4.Value;
+                        lastValueSpeed4 = currentValueSpeed4.Value;
+
+                        lastValueACC = currentValueACC.Value;
+                        lastValueDEC = currentValueDEC.Value;
+
+                        lastSpeedJog = currentValueSpeedJog.Value;
+
+                        lastValueTargetPosition = currentValueTargetPosition.Value;
+                        lastValueProfileVelocitySpeed = currentValueProfileVelocitySpeed.Value;
 
 
                         if (!this.IsDisposed && this.IsHandleCreated)
@@ -161,12 +234,35 @@ namespace Presentation.Forms
                             {
                                 lblPosition.Text = currentValueCurrentPosition.Value.ToString();
                                 lblTorque.Text = currentValueCurrentMoMen.Value.ToString();
+
                                 txtHighSpeed.Text = currentValueHighSpeed.Value.ToString();
                                 txtCreepSpeed.Text = currentValueCreepSpeed.Value.ToString();
+
+                                txtPosition1.Text = currentValuePostion1.Value.ToString();
+                                txtSpeed1.Text = currentValueSpeed1.Value.ToString();
+
+                                txtPosition2.Text = currentValuePosition2.Value.ToString();
+                                txtSpeed2.Text = currentValueSpeed2.Value.ToString();
+
+                                txtPosition3.Text = currentValuePosition3.Value.ToString();
+                                txtSpeed3.Text = currentValueSpeed3.Value.ToString();
+
+                                txtPosition4.Text = currentValuePosition4.Value.ToString();
+                                txtSpeed4.Text = currentValueSpeed4.Value.ToString();
+
+                                txtAcc.Text = currentValueACC.Value.ToString();
+                                txtDec.Text = currentValueDEC.Value.ToString();
+
+                                txtSpeedJog.Text = currentValueSpeedJog.Value.ToString();
+
+                                txtTargetPositon.Text = currentValueTargetPosition.Value.ToString();
+                                txtProfileVelocity.Text = currentValueProfileVelocitySpeed.Value.ToString();
                             }));
 
                         }
                     }
+
+
                     int? currentValueldlErrCode = await ReadPLC.ReadWorkAsync("D520");
                     int? currentValueStatusHome = await ReadPLC.ReadWorkAsync("D550");
                     int? currentValueStatusRunning = await ReadPLC.ReadWorkAsync("D605");
@@ -274,6 +370,30 @@ namespace Presentation.Forms
                                         lblRunning.Text = "Đã tới vị trí hoàn thành (Done)";
                                         lblRunning.ForeColor = Color.ForestGreen;
                                         break;
+
+                                    case 3:
+
+                                        lblRunning.Text = "Đã lấy tọa độ vị trí 1";
+                                        lblRunning.ForeColor = Color.FromArgb(31, 81, 124);
+                                        break;
+
+                                    case 4:
+
+                                        lblRunning.Text = "Đã lấy tọa độ vị trí 2";
+                                        lblRunning.ForeColor = Color.FromArgb(31, 81, 124);
+                                        break;
+
+                                    case 5:
+
+                                        lblRunning.Text = "Đã lấy tọa độ vị trí 3";
+                                        lblRunning.ForeColor = Color.FromArgb(31, 81, 124);
+                                        break;
+
+                                    case 6:
+
+                                        lblRunning.Text = "Đã lấy tọa độ vị trí 4";
+                                        lblRunning.ForeColor = Color.FromArgb(31, 81, 124);
+                                        break;
                                 }
                             }));
 
@@ -336,13 +456,6 @@ namespace Presentation.Forms
 
                         }
                     }
-
-
-
-
-
-
-
                     await Task.Delay(500);
                 }
             });
@@ -553,7 +666,7 @@ namespace Presentation.Forms
             if (!float.TryParse(txtDec.Text, out float value))
                 return;
 
-            await WritePLC.WriteDWordFloatAsync("D565", value);
+            await WritePLC.WriteDWordFloatAsync("D562", value);
 
         }
 
