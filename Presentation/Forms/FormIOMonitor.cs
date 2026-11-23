@@ -26,6 +26,7 @@ namespace Presentation.Forms
         private void FormIOMonitor_Load(object sender, EventArgs e)
         {
             timer1.Start();
+            btnChangePlcBrand();
 
         }
         private void FormIOMonitor_FormClosing(object sender, FormClosingEventArgs e)
@@ -372,9 +373,9 @@ namespace Presentation.Forms
                     //    }
                     //}
 
-                    for (int byteIdx = 0; byteIdx <= 7; byteIdx++)
+                    //Mitsubishi;
+                    for (int byteIdx = 0; byteIdx <= 32; byteIdx++)
                     {
-
                         string address = $"X{byteIdx}";
                         bool? status = await ReadPLC.ReadBitAsync(address);
                         if (status == true) demInputOn++;
@@ -384,14 +385,10 @@ namespace Presentation.Forms
                             txt.BackColor = (status == true) ? Color.FromArgb(40, 167, 69) : Color.FromArgb(173, 181, 189);
                             txt.Text = (status == true) ? "ON" : "OFF";
                         }
-
                     }
 
-                    //// Quét các cổng Input từ Q0.0 đến Q3.7
-
-                    for (int i = 0; i <= 7; i++)
+                    for (int i = 0; i <= 32; i++)
                     {
-
                         string address = $"Y{i}";
                         bool? status = await ReadPLC.ReadBitAsync(address);
 
@@ -403,7 +400,6 @@ namespace Presentation.Forms
                             txt.BackColor = (status == true) ? Color.FromArgb(40, 167, 69) : Color.FromArgb(173, 181, 189);
                             txt.Text = (status == true) ? "ON" : "OFF";
                         }
-
                     }
 
                     lblINPUTOn.Text = demInputOn.ToString();
@@ -418,6 +414,88 @@ namespace Presentation.Forms
             {
                 System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Lỗi ngoại lệ kết nối: {ex.Message}");
             }
+        }
+
+        public enum PlcBrand
+        {
+            Siemens,
+            Mitsubishi
+        }
+
+        private void btnChangePlcBrand()
+        {
+            UpdatePlcInterface(PlcBrand.Mitsubishi);
+            //UpdatePlcInterface(PlcBrand.Siemens);
+        }
+
+        private PlcBrand currentPlc = PlcBrand.Siemens;
+
+        // Hàm chuyển đổi giao diện khi đổi loại PLC
+        private void UpdatePlcInterface(PlcBrand selectedPlc)
+        {
+            currentPlc = selectedPlc;
+
+            // Tổng số lượng điểm I/O trên giao diện của bạn (giả sử là 32 điểm Input và 32 điểm Output)
+            int totalInputs = 32;
+            int totalOutputs = 32;
+
+            // 1. Cập nhật nhãn TÍN HIỆU ĐẦU VÀO (DI)
+            for (int i = 0; i < totalInputs; i++)
+            {
+                int byteIndex = i / 8; // Ví dụ: 0 đến 7 thuộc byte 0, 8 đến 15 thuộc byte 1...
+                int bitIndex = i % 8;
+
+                string newAddress = "";
+                if (currentPlc == PlcBrand.Siemens)
+                {
+                    // Siemens: I0.0, I0.1 ... I1.0
+                    newAddress = $"I{byteIndex}.{bitIndex}";
+                }
+                else
+                {
+                    // Mitsubishi: X0, X1, X2... (tính theo số tuyệt đối hoặc hệ 8 tùy dòng FX)
+                    int absoluteIndex = (byteIndex * 8) + bitIndex;
+                    newAddress = $"X{absoluteIndex}";
+                }
+
+                // Tìm Label tương ứng trên giao diện và gán lại Text
+                Label lbl = this.Controls.Find($"lbl{i}", true).FirstOrDefault() as Label;
+                if (lbl != null)
+                {
+                    lbl.Text = newAddress;
+                }
+            }
+
+            // 2. Cập nhật nhãn TÍN HIỆU ĐẦU RA (DO)
+            for (int i = 0; i < totalOutputs; i++)
+            {
+                int byteIndex = i / 8;
+                int bitIndex = i % 8;
+
+                string newAddress = "";
+                if (currentPlc == PlcBrand.Siemens)
+                {
+                    // Siemens: Q0.0, Q0.1 ...
+                    newAddress = $"Q{byteIndex}.{bitIndex}";
+                }
+                else
+                {
+                    // Mitsubishi: Y0, Y1, Y2...
+                    int absoluteIndex = (byteIndex * 8) + bitIndex;
+                    newAddress = $"Y{absoluteIndex}";
+                }
+
+                Label lbl = this.Controls.Find($"lblO{i}", true).FirstOrDefault() as Label;
+                if (lbl != null)
+                {
+                    lbl.Text = newAddress;
+                }
+            }
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

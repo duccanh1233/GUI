@@ -164,6 +164,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="ReadPLC.cs" />
+    <Compile Include="RoundedPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="ThemeColor.cs" />
     <Compile Include="WritePLC.cs" />
     <EmbeddedResource Include="FormLogin.resx">
@@ -302,6 +305,21 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="hsl.ico" />
+    <None Include="Resources\tick_7-removebg-preview.png" />
+    <None Include="Resources\warning__3__6-removebg-preview.png" />
+    <None Include="Resources\healthy_8-removebg-preview.png" />
+    <None Include="Resources\check_8-removebg-preview.png" />
+    <None Include="Resources\settings__3__8-removebg-preview.png" />
+    <None Include="Resources\warning__3__8-removebg-preview.png" />
+    <None Include="Resources\attention__1__8-removebg-preview.png" />
+    <None Include="Resources\settings__2__10-removebg-preview 99.png" />
+    <None Include="Resources\settings__2__10-removebg-preview.png" />
+    <None Include="Resources\danger-sign_8-removebg-preview.png" />
+    <None Include="Resources\error_8-removebg-preview.png" />
+    <None Include="Resources\warning__2__8-removebg-preview.png" />
+    <None Include="Resources\warning__2__10-removebg-preview.png" />
+    <None Include="Resources\attention10-removebg-preview.png" />
+    <None Include="Resources\attention10.png" />
     <None Include="Resources\settings__1_-removebg-preview1.png" />
     <None Include="Resources\settings__1_-removebg-preview.png" />
     <None Include="Resources\settings_4-removebg-preview1.png" />

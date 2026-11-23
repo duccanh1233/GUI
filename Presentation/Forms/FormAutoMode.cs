@@ -320,7 +320,7 @@ namespace Presentation.Forms
         }
 
 
-
+        public static int changeValuePLC = 0;
 
         private void txtTestMC_TextChanged(object sender, EventArgs e)
         {
@@ -328,7 +328,7 @@ namespace Presentation.Forms
             {
                 System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Giá trị số là: {parsedValue}");
                 int plcWordValue = parsedValue; // Đọc giá trị từ PLC
-
+                changeValuePLC = plcWordValue; // Lưu giá trị vào biến toàn cục
                 switch (plcWordValue)
                 {
                     case 10:
@@ -344,8 +344,10 @@ namespace Presentation.Forms
                         AddMachineHistory("CẢNH BÁO: Lỗi xi lanh!", "ERROR");
                         break;
                 }
-            }
 
+                FormAlarm.KichAlarm(changeValuePLC);
+                System.Diagnostics.Debug.WriteLine($"---> [DEBUG]: Giá trị số là changeValuePLC: {changeValuePLC}");
+            }
         }
 
         private async void btnStartAuto_Click(object sender, EventArgs e)
