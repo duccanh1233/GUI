@@ -18,6 +18,15 @@ namespace Presentation
         {
             InitializeComponent();
         }
+        private MainForm _mainForm;
+
+
+        public FormLogin(MainForm mainForm)
+        {
+            InitializeComponent();
+            _mainForm = mainForm;
+        }
+
 
         #region Drag Form/ Mover Drag Form
         [DllImport("user32.DLL", EntryPoint = "ReleaseCapture")]
@@ -83,8 +92,12 @@ namespace Presentation
         #region Button Minimisize
         private void btnMinimisize_Click(object sender, EventArgs e)
         {
+            //    if (AuthManager.Login("Operator", "123"))
+            //    {
+            //        _mainForm?.ApDungQuyen();
+            //        this.DialogResult = DialogResult.OK;
             this.Close();
-
+            //}
             //this.WindowState = FormWindowState.Minimized;
         }
         #endregion
@@ -94,7 +107,13 @@ namespace Presentation
         {
             //if (MessageBox.Show("Are you sure to close the application ?", "Warning",
             //   MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            //if (AuthManager.Login("Operator", "123"))
+            //{
+            //    _mainForm?.ApDungQuyen();
+            //    this.DialogResult = DialogResult.OK;
             this.Close();
+
+            //}
 
             //Application.Exit();
         }
@@ -103,8 +122,38 @@ namespace Presentation
         #region Button Login
         private void btnlogin_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(txtUser.Text) || string.IsNullOrEmpty(txtPass.Text))
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (AuthManager.Login(txtUser.Text, txtPass.Text))
+            {
+                MessageBox.Show($"Đăng nhập thành công ({AuthManager.CurrentUser.Role}).", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                AuthManager.DebugCurrentUser("FormLogin");
+                _mainForm?.ApDungQuyen();
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+
+
+            }
+            else
+            {
+                MessageBox.Show("Sai tên đăng nhập hoặc mật khẩu.", "Lỗi đăng nhập",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtPass.Clear();
+                txtPass.Focus();
+            }
+
+
 
         }
+
+
         #endregion
         private void msgError(string msg)
         {
@@ -120,6 +169,19 @@ namespace Presentation
             this.Show();
         }
 
+        private void FormLogin_Load(object sender, EventArgs e)
+        {
 
+        }
+
+        private void txtUser_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ChangePass_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+
+        }
     }
 }

@@ -89,11 +89,42 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AuthManager.cs" />
     <Compile Include="FormLogin.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormLogin.designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormStation1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormStation1.Designer.cs">
+      <DependentUpon>FormStation1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormStation2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormStation2.Designer.cs">
+      <DependentUpon>FormStation2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormStation3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormStation3.Designer.cs">
+      <DependentUpon>FormStation3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormStation4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormStation4.Designer.cs">
+      <DependentUpon>FormStation4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormStation5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormStation5.Designer.cs">
+      <DependentUpon>FormStation5.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FormTest.cs">
       <SubType>Form</SubType>
@@ -164,13 +195,34 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="ReadPLC.cs" />
+    <Compile Include="RoundedButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="RoundedPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="StatusBadge.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="ThemeColor.cs" />
     <Compile Include="WritePLC.cs" />
     <EmbeddedResource Include="FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormStation1.resx">
+      <DependentUpon>FormStation1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormStation2.resx">
+      <DependentUpon>FormStation2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormStation3.resx">
+      <DependentUpon>FormStation3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormStation4.resx">
+      <DependentUpon>FormStation4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormStation5.resx">
+      <DependentUpon>FormStation5.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FormConnection.vi.resx">
       <DependentUpon>FormConnection.cs</DependentUpon>
@@ -305,6 +357,25 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="hsl.ico" />
+    <None Include="Resources\Screenshot_2026-11-25_162529_-1_-removebg-preview.png" />
+    <None Include="Resources\Screenshot 2026-11-25 162529 -1 1.png" />
+    <None Include="Resources\Screenshot 2026-11-25 162529 -1 .png" />
+    <None Include="Resources\Screenshot_2026-11-25_154514-removebg-preview3.png" />
+    <None Include="Resources\Screenshot_2026-11-25_154514-removebg-preview2.png" />
+    <None Include="Resources\Screenshot_2026-11-25_154130-removebg-preview1.png" />
+    <None Include="Resources\Screenshot_2026-11-25_154514-removebg-preview1.png" />
+    <None Include="Resources\Screenshot_2026-11-25_154514-removebg-preview.png" />
+    <None Include="Resources\Screenshot 2026-11-25 154514.png" />
+    <None Include="Resources\Screenshot_2026-11-25_1544101-removebg-preview.png" />
+    <None Include="Resources\Screenshot 2026-11-25 50.png" />
+    <None Include="Resources\Screenshot 2026-11-25 80.png" />
+    <None Include="Resources\Screenshot 2026-11-25 154231.png" />
+    <None Include="Resources\Screenshot_2026-11-25_154130-removebg-preview.png" />
+    <None Include="Resources\h1-removebg-preview1.png" />
+    <None Include="Resources\h1-removebg-preview.png" />
+    <None Include="Resources\hand-5-removebg-preview.png" />
+    <None Include="Resources\hand-8-removebg-preview.png" />
+    <None Include="Resources\hand-10-removebg-preview.png" />
     <None Include="Resources\tick_7-removebg-preview.png" />
     <None Include="Resources\warning__3__6-removebg-preview.png" />
     <None Include="Resources\healthy_8-removebg-preview.png" />

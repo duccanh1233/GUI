@@ -145,7 +145,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnReport.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 438</value>
+    <value>-3, 384</value>
   </data>
   <data name="btnReport.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>8, 0, 0, 0</value>
@@ -204,7 +204,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnAlarm.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 498</value>
+    <value>3, 450</value>
   </data>
   <data name="btnAlarm.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>8, 0, 0, 0</value>
@@ -257,7 +257,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnLogout.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 564</value>
+    <value>0, 516</value>
   </data>
   <data name="btnLogout.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>8, 0, 0, 0</value>
@@ -282,66 +282,6 @@
   </data>
   <data name="&gt;&gt;btnLogout.ZOrder" xml:space="preserve">
     <value>2</value>
-  </data>
-  <data name="btnEditProfile.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btnEditProfile.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 14pt, style=Bold</value>
-  </data>
-  <data name="btnEditProfile.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAA
-        4wAAAOMBD+bfpwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANSSURBVFhHtdd5
-        yE15HMfxax2DUca+jW2ELBGSNaYZfxAzzZgiZKcwk2WMEskS/pjIkkFNin+EbCGRpYwx+MMyQjJF9p1/
-        FJF5v89xH9ede88Sz6de+p3j6bnf+zvf3+93nkyKdMUi7MZB7MBidEappiWO418sxAD0xTeYjqv4DaWS
-        JriLWSjvjQKpihOYgnLe+JjZibnhMDIWegSX0dYbHyP18QCVgqtk+R5nw+GHZyh2hcNUuYajsFGjbENr
-        FI3P9PdwmCp/w57pFGMkfMRF8zPWh8NUuYKvwmFkmsGZKppBOBQOE6c6XuFzuCKmYQhMHzgzv6IWYgtw
-        vd8Lh4nTHzZuZbhs52AUjPvGUriZ1UZsAW4+v4TDxKmBUxgbXEUntoA9cCWkjU3ocoxLbAE/YXM4TJya
-        eI5qqIAFGA/j4/ERLEE9xBbQEA/RJriKTxWswNbgKmxCv0R2NrrDJvSx2qSxBRgb6DE+C66iswzn0Ci4
-        ik+iAox7wZhwWDQVcQtdgqtkSVxAO5xH1Ek3Gq6a3HyClZgRXGUyg7EO7q7OUuICjL/c9VsoX8JeyV96
-        ZTACrn/TARPgz/lIUxVwGL4X/IHsM7bL3eVuw//zw9IkcQHuaCfRC8vxFHfwAjadO+YGTEaaxBbQAq5Z
-        m8vXLt8FnTq/eXPUhfkON3AdPqrsFOdnIjyG98PHVrCATzEcvt14DritrkVZWIzfuDGymQqLawV/oTOz
-        HU/grPSEvWC+wNfwpLRB3yvAGx4cNtNe/ACXVlN4uFiYcV/w2/o4VuE06sBY4PxwGNybiUu4AD84PyUF
-        +O18xXaKc79dNt53mbkMu8Ez4g1eYhI82XxtsxkbID/fwiYdGFy9S0kBflsPEJ9tofTDfbgj+sGr4dIa
-        Bh/Ra/jK7itWsTjt9kjuZ5QUsBFRS8hn6EFi07mRuNd7z9m6CXc//zjxgInKReTulCUF2HA2S5LYK05n
-        RzgTnnZJsw+5x7SNGxTgPz0cJIhN6epwb/gRad6abe6/sOWtM/B4TlXAbKwJh8Fr1yP4HpgkFuCfcBYu
-        +8IFkKqAf9A7HAbZhHHhMDbZ5f2/WIDHbaF391zueM9gI2XvudaP5VxH+RMFC5iH/L9aSsMBtEdOMpn/
-        ADyfyOkso7bEAAAAAElFTkSuQmCC
-</value>
-  </data>
-  <data name="btnEditProfile.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="btnEditProfile.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="btnEditProfile.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 378</value>
-  </data>
-  <data name="btnEditProfile.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>8, 0, 0, 0</value>
-  </data>
-  <data name="btnEditProfile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>215, 60</value>
-  </data>
-  <data name="btnEditProfile.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
-  </data>
-  <data name="btnEditProfile.Text" xml:space="preserve">
-    <value>   Edit Profile</value>
-  </data>
-  <data name="&gt;&gt;btnEditProfile.Name" xml:space="preserve">
-    <value>btnEditProfile</value>
-  </data>
-  <data name="&gt;&gt;btnEditProfile.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btnEditProfile.Parent" xml:space="preserve">
-    <value>panelMenu</value>
-  </data>
-  <data name="&gt;&gt;btnEditProfile.ZOrder" xml:space="preserve">
-    <value>3</value>
   </data>
   <data name="btnConnection.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -394,7 +334,7 @@
     <value>panelMenu</value>
   </data>
   <data name="&gt;&gt;btnConnection.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>3</value>
   </data>
   <data name="btnSetting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -456,7 +396,7 @@
     <value>panelMenu</value>
   </data>
   <data name="&gt;&gt;btnSetting.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>4</value>
   </data>
   <data name="btnIOMonitor.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -511,7 +451,7 @@
     <value>panelMenu</value>
   </data>
   <data name="&gt;&gt;btnIOMonitor.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>5</value>
   </data>
   <data name="btnManualMode.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -569,7 +509,7 @@
     <value>panelMenu</value>
   </data>
   <data name="&gt;&gt;btnManualMode.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>6</value>
   </data>
   <data name="btnAutoMode.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -627,7 +567,7 @@
     <value>panelMenu</value>
   </data>
   <data name="&gt;&gt;btnAutoMode.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>7</value>
   </data>
   <data name="lblUser.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -939,7 +879,7 @@
     <value>panelMenu</value>
   </data>
   <data name="&gt;&gt;panelLogo.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>8</value>
   </data>
   <data name="panelMenu.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Left</value>

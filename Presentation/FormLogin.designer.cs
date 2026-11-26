@@ -31,22 +31,22 @@ namespace Presentation
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLogin));
             this.panelLogo = new System.Windows.Forms.Panel();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.txtUser = new System.Windows.Forms.TextBox();
             this.txtPass = new System.Windows.Forms.TextBox();
-            this.linkPass = new System.Windows.Forms.LinkLabel();
             this.btnLogin = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.lineShape2 = new Microsoft.VisualBasic.PowerPacks.LineShape();
             this.lineShape1 = new Microsoft.VisualBasic.PowerPacks.LineShape();
             this.shapeContainer1 = new Microsoft.VisualBasic.PowerPacks.ShapeContainer();
+            this.ChangePass = new System.Windows.Forms.LinkLabel();
             this.lblErrorMessage = new System.Windows.Forms.Label();
             this.btnMinimisize = new System.Windows.Forms.PictureBox();
             this.btnExit = new System.Windows.Forms.PictureBox();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.panelLogo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnMinimisize)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnExit)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.SuspendLayout();
             // 
             // panelLogo
@@ -61,16 +61,6 @@ namespace Presentation
             this.panelLogo.TabIndex = 0;
             this.panelLogo.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panelLogo_MouseDown);
             // 
-            // pictureBox3
-            // 
-            this.pictureBox3.Image = global::Presentation.Properties.Resources.userchange;
-            this.pictureBox3.Location = new System.Drawing.Point(42, 74);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(165, 135);
-            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox3.TabIndex = 12;
-            this.pictureBox3.TabStop = false;
-            // 
             // txtUser
             // 
             this.txtUser.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(57)))), ((int)(((byte)(80)))));
@@ -82,6 +72,7 @@ namespace Presentation
             this.txtUser.Size = new System.Drawing.Size(408, 20);
             this.txtUser.TabIndex = 2;
             this.txtUser.Text = "Username";
+            this.txtUser.TextChanged += new System.EventHandler(this.txtUser_TextChanged);
             this.txtUser.Enter += new System.EventHandler(this.txtUser_Enter);
             this.txtUser.Leave += new System.EventHandler(this.txtUser_Leave);
             // 
@@ -98,20 +89,6 @@ namespace Presentation
             this.txtPass.Text = "Password";
             this.txtPass.Enter += new System.EventHandler(this.txtPass_Enter);
             this.txtPass.Leave += new System.EventHandler(this.txtPass_Leave);
-            // 
-            // linkPass
-            // 
-            this.linkPass.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(204)))));
-            this.linkPass.AutoSize = true;
-            this.linkPass.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.linkPass.ImageAlign = System.Drawing.ContentAlignment.BottomRight;
-            this.linkPass.LinkColor = System.Drawing.Color.DarkGray;
-            this.linkPass.Location = new System.Drawing.Point(437, 263);
-            this.linkPass.Name = "linkPass";
-            this.linkPass.Size = new System.Drawing.Size(147, 17);
-            this.linkPass.TabIndex = 4;
-            this.linkPass.TabStop = true;
-            this.linkPass.Text = "Forgot your password";
             // 
             // btnLogin
             // 
@@ -137,7 +114,7 @@ namespace Presentation
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(460, 3);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(201, 32);
+            this.label1.Size = new System.Drawing.Size(100, 32);
             this.label1.TabIndex = 6;
             this.label1.Text = "LOGIN";
             // 
@@ -173,6 +150,21 @@ namespace Presentation
             this.shapeContainer1.TabIndex = 11;
             this.shapeContainer1.TabStop = false;
             // 
+            // ChangePass
+            // 
+            this.ChangePass.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(122)))), ((int)(((byte)(204)))));
+            this.ChangePass.AutoSize = true;
+            this.ChangePass.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ChangePass.ImageAlign = System.Drawing.ContentAlignment.BottomRight;
+            this.ChangePass.LinkColor = System.Drawing.Color.DarkGray;
+            this.ChangePass.Location = new System.Drawing.Point(437, 263);
+            this.ChangePass.Name = "ChangePass";
+            this.ChangePass.Size = new System.Drawing.Size(127, 17);
+            this.ChangePass.TabIndex = 4;
+            this.ChangePass.TabStop = true;
+            this.ChangePass.Text = "Change password";
+            this.ChangePass.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.ChangePass_LinkClicked);
+            // 
             // lblErrorMessage
             // 
             this.lblErrorMessage.AutoSize = true;
@@ -182,7 +174,7 @@ namespace Presentation
             this.lblErrorMessage.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblErrorMessage.Location = new System.Drawing.Point(316, 173);
             this.lblErrorMessage.Name = "lblErrorMessage";
-            this.lblErrorMessage.Size = new System.Drawing.Size(97, 16);
+            this.lblErrorMessage.Size = new System.Drawing.Size(96, 16);
             this.lblErrorMessage.TabIndex = 12;
             this.lblErrorMessage.Text = "Error Message";
             this.lblErrorMessage.Visible = false;
@@ -211,6 +203,16 @@ namespace Presentation
             this.btnExit.TabStop = false;
             this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
+            // pictureBox3
+            // 
+            this.pictureBox3.Image = global::Presentation.Properties.Resources.userchange;
+            this.pictureBox3.Location = new System.Drawing.Point(42, 74);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(165, 135);
+            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox3.TabIndex = 12;
+            this.pictureBox3.TabStop = false;
+            // 
             // FormLogin
             // 
             this.AcceptButton = this.btnLogin;
@@ -222,7 +224,7 @@ namespace Presentation
             this.Controls.Add(this.btnMinimisize);
             this.Controls.Add(this.btnExit);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.linkPass);
+            this.Controls.Add(this.ChangePass);
             this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.txtPass);
             this.Controls.Add(this.txtUser);
@@ -234,11 +236,12 @@ namespace Presentation
             this.Opacity = 0.9D;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormLogin";
+            this.Load += new System.EventHandler(this.FormLogin_Load);
             this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.FormLogin_MouseDown);
             this.panelLogo.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnMinimisize)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnExit)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -249,7 +252,6 @@ namespace Presentation
         private System.Windows.Forms.Panel panelLogo;
         private System.Windows.Forms.TextBox txtUser;
         private System.Windows.Forms.TextBox txtPass;
-        private System.Windows.Forms.LinkLabel linkPass;
         private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox btnMinimisize;
@@ -259,5 +261,6 @@ namespace Presentation
         private Microsoft.VisualBasic.PowerPacks.ShapeContainer shapeContainer1;
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.Label lblErrorMessage;
+        private System.Windows.Forms.LinkLabel ChangePass;
     }
 }

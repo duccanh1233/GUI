@@ -36,7 +36,6 @@ namespace Presentation
             this.btnReport = new System.Windows.Forms.Button();
             this.btnAlarm = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
-            this.btnEditProfile = new System.Windows.Forms.Button();
             this.btnConnection = new System.Windows.Forms.Button();
             this.btnSetting = new System.Windows.Forms.Button();
             this.btnIOMonitor = new System.Windows.Forms.Button();
@@ -71,7 +70,6 @@ namespace Presentation
             this.panelMenu.Controls.Add(this.btnReport);
             this.panelMenu.Controls.Add(this.btnAlarm);
             this.panelMenu.Controls.Add(this.btnLogout);
-            this.panelMenu.Controls.Add(this.btnEditProfile);
             this.panelMenu.Controls.Add(this.btnConnection);
             this.panelMenu.Controls.Add(this.btnSetting);
             this.panelMenu.Controls.Add(this.btnIOMonitor);
@@ -113,16 +111,6 @@ namespace Presentation
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
-            // 
-            // btnEditProfile
-            // 
-            this.btnEditProfile.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(59)))), ((int)(((byte)(80)))), ((int)(((byte)(124)))));
-            this.btnEditProfile.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnEditProfile.FlatAppearance.BorderSize = 0;
-            resources.ApplyResources(this.btnEditProfile, "btnEditProfile");
-            this.btnEditProfile.ForeColor = System.Drawing.Color.Gainsboro;
-            this.btnEditProfile.Name = "btnEditProfile";
-            this.btnEditProfile.UseVisualStyleBackColor = false;
             // 
             // btnConnection
             // 
@@ -186,6 +174,7 @@ namespace Presentation
             this.panelLogo.Controls.Add(this.pictureUser);
             resources.ApplyResources(this.panelLogo, "panelLogo");
             this.panelLogo.Name = "panelLogo";
+            this.panelLogo.Paint += new System.Windows.Forms.PaintEventHandler(this.panelLogo_Paint);
             // 
             // lblUser
             // 
@@ -292,7 +281,6 @@ namespace Presentation
         #endregion
 
         private System.Windows.Forms.Panel panelMenu;
-        private System.Windows.Forms.Button btnEditProfile;
         private System.Windows.Forms.Button btnConnection;
         private System.Windows.Forms.Button btnSetting;
         private System.Windows.Forms.Button btnIOMonitor;

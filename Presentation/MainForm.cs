@@ -191,6 +191,9 @@ namespace Presentation
             if (MessageBox.Show("Are you sure to log out ?", "Warning",
                MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 this.Close();
+
+            AuthManager.Logout();
+            AuthManager.DebugCurrentUser("Logout");
         }
 
         private void pictureBox2_Click(object sender, EventArgs e)
@@ -242,20 +245,46 @@ namespace Presentation
 
         private void MainForm_Load(object sender, EventArgs e)
         {
+            //using (FormLogin formLogin = new FormLogin(this))
+            //{
+            //    if (formLogin.ShowDialog() == DialogResult.OK)
+            //    {
+            //        ApDungQuyen();
+            //    }
+            //}
 
+        }
+        public void ApDungQuyen()
+        {
+            btnAutoMode.Enabled = AuthManager.HasRole(UserRole.Operator);
+            btnAlarm.Enabled = AuthManager.HasRole(UserRole.Operator);
+            btnReport.Enabled = AuthManager.HasRole(UserRole.Operator);
+            btnManualMode.Enabled = AuthManager.HasRole(UserRole.Engineer);
+            btnConnection.Enabled = AuthManager.HasRole(UserRole.Engineer);
+            btnSetting.Enabled = AuthManager.HasRole(UserRole.Admin);
+            btnIOMonitor.Enabled = AuthManager.HasRole(UserRole.Operator);
+            btnLogout.Enabled = true;
         }
 
 
         private void pictureUser_Click(object sender, EventArgs e)
         {
-            using (FormLogin formLogin = new FormLogin())
+            using (FormLogin formLogin = new FormLogin(this))
             {
                 formLogin.StartPosition = FormStartPosition.CenterParent;
-                formLogin.ShowDialog(this);
+                if (formLogin.ShowDialog() == DialogResult.OK)
+                {
+                    ApDungQuyen();
+                }
             }
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelLogo_Paint(object sender, PaintEventArgs e)
         {
 
         }

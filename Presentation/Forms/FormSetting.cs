@@ -1061,6 +1061,11 @@ namespace Presentation.Forms
             AddFormSettingHistory("JOG++");
 
         }
+
+        private void lblPosition_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 

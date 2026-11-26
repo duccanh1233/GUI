@@ -193,6 +193,56 @@ namespace Presentation.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap h1_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("h1-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap h1_removebg_preview1 {
+            get {
+                object obj = ResourceManager.GetObject("h1-removebg-preview1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap hand_10_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("hand-10-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap hand_5_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("hand-5-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap hand_8_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("hand-8-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap healthy_8_removebg_preview {
             get {
                 object obj = ResourceManager.GetObject("healthy_8-removebg-preview", resourceCulture);
@@ -266,6 +316,146 @@ namespace Presentation.Properties {
         internal static System.Drawing.Bitmap manual_mode {
             get {
                 object obj = ResourceManager.GetObject("manual mode", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_154130_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot_2026-11-25_154130-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_154130_removebg_preview1 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot_2026-11-25_154130-removebg-preview1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_154231 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-11-25 154231", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_1544101_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot_2026-11-25_1544101-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_154514 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-11-25 154514", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_154514_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot_2026-11-25_154514-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_154514_removebg_preview1 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot_2026-11-25_154514-removebg-preview1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_154514_removebg_preview2 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot_2026-11-25_154514-removebg-preview2", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_154514_removebg_preview3 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot_2026-11-25_154514-removebg-preview3", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_162529__1_ {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-11-25 162529 -1 ", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_162529__1__removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot_2026-11-25_162529_-1_-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_162529__1_1 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-11-25 162529 -1 1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_50 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-11-25 50", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Screenshot_2026_11_25_80 {
+            get {
+                object obj = ResourceManager.GetObject("Screenshot 2026-11-25 80", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

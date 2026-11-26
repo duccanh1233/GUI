@@ -1466,6 +1466,7 @@ namespace Presentation.Forms
             this.lblPosition.TabIndex = 2;
             this.lblPosition.Text = "...";
             this.lblPosition.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblPosition.Click += new System.EventHandler(this.lblPosition_Click);
             // 
             // lbl
             // 

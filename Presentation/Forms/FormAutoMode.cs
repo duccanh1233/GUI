@@ -181,17 +181,6 @@ namespace Presentation.Forms
 
                         }
                     }
-
-
-
-
-
-
-
-
-
-
-
                     bool? valueStatusStart = await ReadPLC.ReadBitAsync("Y0");
 
                     // Chỉ cập nhật UI khi giá trị thực sự thay đổi
